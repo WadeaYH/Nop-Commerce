@@ -348,3 +348,23 @@
   .ai-assistant-options-btn.is-active svg { transform: rotate(45deg); }
 }
 @keyframes ai-options-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* nudges: a hint bubble beside the chat button */
+.ai-nudge {
+  position: absolute; bottom: 4px; inset-inline-end: 78px; width: max-content; max-width: min(290px, calc(100vw - 110px));
+  display: flex; align-items: flex-start; gap: 4px; padding: 6px 6px 6px 4px; border-radius: 18px 18px 6px 18px;
+  background: #f1f3f8; color: #0c0e13; box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .8);
+  transform-origin: right center; animation: ai-nudge-in .45s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+[dir="rtl"] .ai-nudge { border-radius: 18px 18px 18px 6px; transform-origin: left center; }
+.ai-nudge::after { content: ""; position: absolute; bottom: 16px; inset-inline-end: -6px; width: 14px; height: 14px; background: #f1f3f8; transform: rotate(45deg); border-radius: 3px; }
+.ai-nudge.is-out { animation: ai-nudge-out .25s ease-in forwards; }
+.ai-nudge-text { flex: 1; border: 0; background: none; color: inherit; font: 500 14px/1.4 inherit; font-family: inherit; text-align: start; padding: 8px 4px 8px 10px; cursor: pointer; min-height: 44px; }
+.ai-nudge-text:hover { text-decoration: underline; text-decoration-color: #7fb21f; text-underline-offset: 3px; }
+.ai-nudge-close { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(12, 14, 19, .08); color: #0c0e13; font-size: 18px; line-height: 1; cursor: pointer; }
+.ai-nudge-close:hover { background: rgba(12, 14, 19, .16); }
+@keyframes ai-nudge-in { from { opacity: 0; transform: translateX(16px) scale(.6); } }
+@keyframes ai-nudge-out { to { opacity: 0; transform: translateY(8px) scale(.85); } }
+.ai-assistant.has-nudge .ai-assistant-launcher { animation: ai-nudge-wiggle .8s ease-in-out; }
+@keyframes ai-nudge-wiggle { 20% { transform: rotate(-12deg) scale(1.08); } 40% { transform: rotate(10deg) scale(1.08); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .ai-nudge, .ai-nudge.is-out, .ai-assistant.has-nudge .ai-assistant-launcher { animation: none; } }

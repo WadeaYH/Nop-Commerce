@@ -363,4 +363,71 @@
 
   renderAll();
   if (sessionStorage.getItem(OPEN_KEY) === '1') setOpen(true);
+
+  // Nudges: one small hint bubble that fits the page, a few seconds after it opens.
+  // Once per page type, three per visit at most, and none after the shopper closes one.
+  (function nudges() {
+    var NUDGE_KEY = 'ai-assistant-nudges';
+    var html = document.documentElement;
+    var rtl = html.getAttribute('dir') === 'rtl';
+    var cls = html.className || '';
+    if (/checkout|login|register|password/.test(cls)) return;
+    var seen;
+    try { seen = JSON.parse(sessionStorage.getItem(NUDGE_KEY) || '{}'); } catch (e) { seen = {}; }
+    if (seen.off || (seen.count || 0) >= 3) return;
+    function pick(sel) { var el = document.querySelector(sel); return el ? el.textContent.trim() : ''; }
+    var q = (new URLSearchParams(location.search).get('q') || '').trim();
+    var noResults = !!document.querySelector('.search-results .no-result, .search-results .no-data');
+    var product = pick('.product-name h1'), category = pick('.category-page .page-title h1');
+    var page, say, ask;
+    if (/home-page/.test(cls)) {
+      page = 'home';
+      say = rtl ? 'تبحث عن لعبة بأقل من 30$؟ أجد لك واحدة في ثوانٍ.' : 'Need a game under $30? I can find one in seconds.';
+      ask = rtl ? 'اقترح لعبة بأقل من 30$' : 'Recommend a game under $30';
+    } else if (/product-details/.test(cls) && product) {
+      page = 'product';
+      say = rtl ? 'غير متأكد أن ' + product + ' يعمل عندك؟ اسألني.' : 'Not sure ' + product + ' works for you? Ask me.';
+      ask = rtl ? 'هل يعمل ' + product + ' على جهازي وفي منطقتي؟' : 'Will ' + product + ' work on my device and in my region?';
+    } else if (/category-page/.test(cls) && category) {
+      page = 'category';
+      say = rtl ? 'محتار في ' + category + '؟ أخبرني بميزانيتك.' : 'Stuck choosing in ' + category + '? Tell me your budget.';
+      ask = rtl ? 'ما الأكثر طلباً في ' + category + ' الآن؟' : "What's popular in " + category + ' right now?';
+    } else if (/shopping-cart/.test(cls)) {
+      page = 'cart';
+      say = rtl ? 'تريد خصماً؟ أعرض لك أكواد اليوم.' : 'Want a discount? I can show you today\'s codes.';
+      ask = rtl ? 'ما أكواد الخصم المتاحة؟' : 'What discount codes can I use?';
+    } else if (/search-page/.test(cls) && q && noResults) {
+      page = 'search';
+      say = rtl ? 'لم تجد "' + q + '"؟ صف ما تريد وسأبحث لك.' : 'Couldn\'t find "' + q + '"? Describe it and I\'ll search for you.';
+      ask = rtl ? 'ساعدني في إيجاد ' + q : 'Help me find ' + q;
+    } else {
+      page = 'other';
+      say = rtl ? 'مرحباً! اسألني عن الألعاب أو البطاقات أو طلبك.' : 'Hi! Ask me about games, gift cards or your order.';
+      ask = '';
+    }
+    if (seen[page]) return;
+
+    var bubble = document.createElement('div');
+    bubble.className = 'ai-nudge';
+    bubble.setAttribute('role', 'status');
+    bubble.innerHTML = '<button type="button" class="ai-nudge-text"></button><button type="button" class="ai-nudge-close" aria-label="' + (rtl ? 'إغلاق' : 'Close') + '">×</button>';
+    bubble.querySelector('.ai-nudge-text').textContent = say;
+    var timer, hideTimer;
+    function hide() { bubble.classList.add('is-out'); setTimeout(function () { bubble.remove(); }, 260); }
+    function remember(off) { seen[page] = 1; seen.count = (seen.count || 0) + 1; if (off) seen.off = 1; try { sessionStorage.setItem(NUDGE_KEY, JSON.stringify(seen)); } catch (e) { } }
+    bubble.querySelector('.ai-nudge-close').addEventListener('click', function () { remember(true); hide(); });
+    bubble.querySelector('.ai-nudge-text').addEventListener('click', function () {
+      hide(); setOpen(true);
+      if (ask && !busy) send(ask);
+    });
+    launcher.addEventListener('click', function () { clearTimeout(timer); if (bubble.isConnected) hide(); });
+    timer = setTimeout(function () {
+      if (!panel.hidden || busy || document.hidden) return;
+      remember(false);
+      root.appendChild(bubble);
+      root.classList.add('has-nudge');
+      setTimeout(function () { root.classList.remove('has-nudge'); }, 900);
+      hideTimer = setTimeout(hide, 14000);
+    }, page === 'product' ? 9000 : 7000);
+  })();
 })();

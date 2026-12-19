@@ -621,3 +621,116 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Search bar 2.0 (suggestions, "/" shortcut, highlighted results) and the wishlist page as cards. */
+(function () {
+  'use strict';
+  var rtl = document.documentElement.getAttribute('dir') === 'rtl';
+  var T = rtl ? {
+    tries: ['جرّب "gta v"', 'جرّب "فيبكس"', 'جرّب "نتفليكس"', 'جرّب "ستيم"'], popular: 'عمليات بحث شائعة', cats: 'تصفح الأقسام',
+    catNames: [['الألعاب', 'مفاتيح وحسابات', 'games'], ['عملات الألعاب', 'V-Bucks و VP و Robux', 'in-game-currency'], ['البث', 'نتفليكس، شاهد، ديزني+', 'streaming'], ['بطاقات الهدايا', 'PSN، Xbox، Steam', 'gift-cards']],
+    saved: function (n) { return 'لديك <b>' + n + '</b> ' + (n === 1 ? 'منتج محفوظ' : 'منتجات محفوظة'); }, add: 'أضف إلى السلة', copy: 'نسخ', copied: 'تم النسخ ✓',
+    emptyT: 'لا يوجد شيء محفوظ بعد', emptyP: 'اضغط على القلب في أي منتج وسيظهر هنا.', browse: 'تصفح الألعاب', more: ['بطاقات الهدايا', 'gift-cards']
+  } : {
+    tries: ['Try "gta v"', 'Try "v-bucks"', 'Try "netflix"', 'Try "steam"'], popular: 'Popular searches', cats: 'Browse categories',
+    catNames: [['Games', 'Keys and accounts', 'games'], ['In-game currency', 'V-Bucks, VP, Robux', 'in-game-currency'], ['Streaming', 'Netflix, Shahid, Disney+', 'streaming'], ['Gift cards', 'PSN, Xbox, Steam', 'gift-cards']],
+    saved: function (n) { return 'You have <b>' + n + '</b> saved ' + (n === 1 ? 'item' : 'items'); }, add: 'Add to cart', copy: 'Copy', copied: 'Copied ✓',
+    emptyT: 'Nothing saved yet', emptyP: 'Tap the heart on any product and it lands here.', browse: 'Browse games', more: ['Gift cards', 'gift-cards']
+  };
+  var POP = ['GTA V', 'V-Bucks', 'Netflix', 'PSN', 'Steam', 'Robux', 'Valorant', 'FIFA'];
+  var base = (document.querySelector('base') || {}).href || '/';
+  var lang = location.pathname.match(/^\/(en|ar)(\/|$)/);
+  var prefix = lang ? '/' + lang[1] : '';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---- search ---- */
+  var form = document.getElementById('small-search-box-form');
+  var input = document.getElementById('small-searchterms');
+  if (form && input) {
+    var box = form.closest('.search-box') || form.parentNode;
+    var kbd = document.createElement('span'); kbd.className = 'mk-kbd'; kbd.textContent = '/'; kbd.setAttribute('aria-hidden', 'true'); form.appendChild(kbd);
+    var basePh = input.getAttribute('placeholder') || '';
+    var k = 0;
+    setInterval(function () { if (document.activeElement !== input && !input.value) input.setAttribute('placeholder', k % 2 ? basePh : T.tries[(k >> 1) % T.tries.length]); k++; }, 2600);
+
+    var pop = document.createElement('div'); pop.className = 'mk-spop'; pop.hidden = true;
+    pop.innerHTML = '<h4>' + T.popular + '</h4><div class="chips">' + POP.map(function (p, i) {
+      return '<a style="animation-delay:' + (i * 30) + 'ms" href="' + prefix + '/search?q=' + encodeURIComponent(p.toLowerCase()) + '"><b>↗</b>' + esc(p) + '</a>';
+    }).join('') + '</div><h4>' + T.cats + '</h4><div class="cats">' + T.catNames.map(function (c) {
+      return '<a href="' + prefix + '/' + c[2] + '">' + esc(c[0]) + '<span>' + esc(c[1]) + '</span></a>';
+    }).join('') + '</div>';
+    box.style.position = 'relative';
+    box.appendChild(pop);
+    function sync() { pop.hidden = !(document.activeElement === input && !input.value.trim()); }
+    input.addEventListener('focus', sync);
+    input.addEventListener('click', sync);
+    input.addEventListener('input', sync);
+    input.addEventListener('blur', function () { setTimeout(sync, 180); });
+    pop.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.blur(); pop.hidden = true; } });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target; if (t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return;
+      e.preventDefault(); input.focus();
+    });
+    // empty search: shake instead of an alert box
+    document.addEventListener('submit', function (e) {
+      if (e.target !== form || input.value.trim()) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      form.classList.remove('mk-search-shake'); void form.offsetWidth; form.classList.add('mk-search-shake'); input.focus();
+    }, true);
+    // highlight the typed words in the suggestions
+    if (window.jQuery) jQuery(input).on('autocompleteopen', function () {
+      var words = input.value.trim().split(/\s+/).filter(function (w) { return w.length > 1; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+      if (!words.length) return;
+      var re = new RegExp('(' + words.join('|') + ')', 'gi');
+      box.querySelectorAll('.ui-autocomplete .search-box-link span').forEach(function (s) { if (!s.dataset.mk) { s.dataset.mk = 1; s.innerHTML = esc(s.textContent).replace(re, '<mark>$1</mark>'); } });
+    });
+  }
+
+  /* ---- wishlist ---- */
+  var wl = document.querySelector('.wishlist-page');
+  if (!wl) return;
+  var rows = wl.querySelectorAll('.cart tbody tr');
+  var title = wl.querySelector('.page-title');
+  if (rows.length && title) {
+    var sub = document.createElement('p'); sub.className = 'mk-wl-sub'; sub.innerHTML = T.saved(rows.length); title.after(sub);
+  }
+  var cartBtn = wl.querySelector('button[name="addtocartbutton"]');
+  rows.forEach(function (tr) {
+    var cb = tr.querySelector('input[name="addtocart"]');
+    if (!cb || !cartBtn) return;
+    var td = document.createElement('td'); td.style.order = '3'; td.style.marginTop = 'auto'; td.style.paddingTop = '8px';
+    td.innerHTML = '<button type="button" class="mk-wl-add"><svg class="mk-i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l1.6 8.2a1.5 1.5 0 001.5 1.2h6.6a1.5 1.5 0 001.5-1.1L18 7H6"/><circle cx="8.5" cy="17" r="1.2"/><circle cx="15" cy="17" r="1.2"/></svg>' + T.add + '</button>';
+    tr.appendChild(td);
+    td.firstChild.addEventListener('click', function () {
+      wl.querySelectorAll('input[name="addtocart"]').forEach(function (x) { x.checked = x === cb; });
+      cartBtn.click();
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.wishlist-page .remove-btn');
+    if (!b || b.dataset.go) return;
+    var tr = b.closest('tr'); if (!tr) return;
+    e.preventDefault(); e.stopPropagation();
+    tr.classList.add('mk-leaving');
+    setTimeout(function () { b.dataset.go = '1'; b.click(); }, 380);
+  }, true);
+  var share = wl.querySelector('.share-info');
+  if (share) {
+    var link = share.querySelector('.share-link');
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'mk-copy'; c.textContent = T.copy; share.appendChild(c);
+    c.addEventListener('click', function () {
+      var done = function () { c.textContent = T.copied; setTimeout(function () { c.textContent = T.copy; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(link.href).then(done, done); else done();
+    });
+  }
+  var none = wl.querySelector('.no-data');
+  if (none && !rows.length) {
+    none.classList.add('mk-hidden');
+    var e = document.createElement('div'); e.className = 'mk-wl-empty';
+    e.innerHTML = '<svg class="mk-wl-heart" viewBox="0 0 110 100" aria-hidden="true"><path d="M55 92S8 63 8 31A24 24 0 0155 18a24 24 0 0147 13c0 32-47 61-47 61z" fill="#1f2430" stroke="#ff6b5e" stroke-width="5" stroke-dasharray="10 8"/><rect x="38" y="38" width="8" height="12" rx="2" fill="#b8f04a"/><rect x="64" y="38" width="8" height="12" rx="2" fill="#b8f04a"/><path d="M44 60q11 8 22 0" fill="none" stroke="#b8f04a" stroke-width="4" stroke-linecap="round"/></svg>' +
+      '<h2>' + T.emptyT + '</h2><p>' + T.emptyP + '</p><div class="mk-wl-links"><a href="' + prefix + '/games">' + T.browse + '</a><a href="' + prefix + '/' + T.more[1] + '">' + T.more[0] + '</a></div>';
+    none.after(e);
+  }
+})();

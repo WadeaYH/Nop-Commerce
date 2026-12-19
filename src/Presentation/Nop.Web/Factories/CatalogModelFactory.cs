@@ -1685,7 +1685,8 @@ public partial class CatalogModelFactory : ICatalogModelFactory
                 var categoryIds = new List<int>();
                 var manufacturerId = 0;
                 var searchInDescriptions = false;
-                var searchInProductTags = false;
+                //PixelKeys: always search product tags, which hold nicknames such as "gta v"
+                var searchInProductTags = true;
                 var vendorId = 0;
 
                 if (searchModel.advs)
@@ -1709,7 +1710,7 @@ public partial class CatalogModelFactory : ICatalogModelFactory
                         vendorId = searchModel.vid;
 
                     searchInDescriptions = searchModel.sid;
-                    searchInProductTags = searchModel.sit;
+                    searchInProductTags = true;
                 }
 
                 var workingLanguage = await _workContext.GetWorkingLanguageAsync();

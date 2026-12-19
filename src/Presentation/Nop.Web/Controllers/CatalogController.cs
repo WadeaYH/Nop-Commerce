@@ -395,6 +395,7 @@ public partial class CatalogController : BasePublicController
             categoryIds: categoryIds,
             storeId: store.Id,
             keywords: term,
+            searchProductTags: true,
             languageId: (await _workContext.GetWorkingLanguageAsync()).Id,
             visibleIndividuallyOnly: true,
             pageSize: productNumber);

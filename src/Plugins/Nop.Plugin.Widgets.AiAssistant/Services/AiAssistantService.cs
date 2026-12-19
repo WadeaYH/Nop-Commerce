@@ -558,6 +558,7 @@ public partial class AiAssistantService
             priceMax: maxPriceUsd,
             keywords: string.IsNullOrWhiteSpace(keywords) ? null : keywords,
             searchDescriptions: true,
+            searchProductTags: true,
             languageId: context.Language.Id,
             orderBy: orderBy);
 
