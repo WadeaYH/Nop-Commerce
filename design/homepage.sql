@@ -8,7 +8,7 @@ UPDATE Topic SET Body=N'<section class="mk-hero">
 </section>
 <ul class="mk-trust">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><span><strong>Instant delivery</strong>Codes arrive in seconds, day and night</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg><span><strong>Secure checkout</strong>Pay in USD, EUR, EGP, SAR or AED</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg><span><strong>Secure checkout</strong>Pay in USD, EUR, EGP, SAR, AED or JOD</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span><strong>Below official prices</strong>Save up to 80% on keys and cards</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><strong>Help in Arabic and English</strong>Ask our shopping assistant or our team</span></li>
 </ul>
@@ -21,7 +21,7 @@ INSERT INTO LocalizedProperty (EntityId, LanguageId, LocaleKeyGroup, LocaleKey, 
 </section>
 <ul class="mk-trust">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><span><strong>تسليم فوري</strong>تصلك الأكواد خلال ثوانٍ ليلاً ونهاراً</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg><span><strong>دفع آمن</strong>ادفع بالدولار أو اليورو أو الجنيه أو الريال أو الدرهم</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg><span><strong>دفع آمن</strong>ادفع بالدولار أو اليورو أو الجنيه أو الريال أو الدرهم أو الدينار</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span><strong>أقل من الأسعار الرسمية</strong>وفّر حتى 80% على المفاتيح والبطاقات</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><strong>دعم بالعربية والإنجليزية</strong>اسأل مساعد التسوق أو فريقنا</span></li>
 </ul>
