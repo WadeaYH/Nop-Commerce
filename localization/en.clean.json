@@ -1,0 +1,5122 @@
+[
+{
+"n": "account.accountactivation",
+"v": "Account activation"
+},
+{
+"n": "account.accountactivation.activated",
+"v": "Your account has been activated"
+},
+{
+"n": "account.accountactivation.alreadyactivated",
+"v": "Your account already has been activated"
+},
+{
+"n": "account.administration",
+"v": "Administration"
+},
+{
+"n": "account.associatedexternalauth",
+"v": "External authentication"
+},
+{
+"n": "account.associatedexternalauth.accountalreadyassigned",
+"v": "Account is already assigned"
+},
+{
+"n": "account.associatedexternalauth.addmorerecords",
+"v": "You can associate your account with some external authentication systems on the following page (login once using them):"
+},
+{
+"n": "account.associatedexternalauth.authmethodname",
+"v": "Authentication method"
+},
+{
+"n": "account.associatedexternalauth.email",
+"v": "Email"
+},
+{
+"n": "account.associatedexternalauth.emailalreadyexists",
+"v": "A user with the specified email has been already registered. If this is your account, and you want to associate it with '{0}' external record, please login firstly."
+},
+{
+"n": "account.associatedexternalauth.externalidentifier",
+"v": "External identifier"
+},
+{
+"n": "account.associatedexternalauth.or",
+"v": "- or -"
+},
+{
+"n": "account.associatedexternalauth.remove",
+"v": "Remove"
+},
+{
+"n": "account.avatar",
+"v": "Avatar"
+},
+{
+"n": "account.avatar.maximumuploadedfilesize",
+"v": "Maximum avatar size is {0} bytes"
+},
+{
+"n": "account.avatar.removeavatar",
+"v": "Remove avatar"
+},
+{
+"n": "account.avatar.uploadrules",
+"v": "Avatar must be in GIF or JPEG format with the maximum size of 20 KB"
+},
+{
+"n": "account.backinstocksubscriptions",
+"v": "Back in stock subscriptions"
+},
+{
+"n": "account.backinstocksubscriptions.deleteselected",
+"v": "Delete selected"
+},
+{
+"n": "account.backinstocksubscriptions.description",
+"v": "You will receive an email when a particular product is back in stock."
+},
+{
+"n": "account.backinstocksubscriptions.nosubscriptions",
+"v": "You are not currently subscribed to any Back In Stock notification lists"
+},
+{
+"n": "account.backinstocksubscriptions.productcolumn",
+"v": "Product"
+},
+{
+"n": "account.changepassword",
+"v": "Change password"
+},
+{
+"n": "account.changepassword.button",
+"v": "Change password"
+},
+{
+"n": "account.changepassword.errors.emailisnotprovided",
+"v": "Email is not entered"
+},
+{
+"n": "account.changepassword.errors.emailnotfound",
+"v": "The specified email could not be found"
+},
+{
+"n": "account.changepassword.errors.oldpassworddoesntmatch",
+"v": "Old password doesn't match"
+},
+{
+"n": "account.changepassword.errors.passwordisnotprovided",
+"v": "Password is not entered"
+},
+{
+"n": "account.changepassword.errors.passwordmatcheswithprevious",
+"v": "You entered the password that is the same as one of the last passwords you used. Please create a new password."
+},
+{
+"n": "account.changepassword.fields.confirmnewpassword",
+"v": "Confirm password"
+},
+{
+"n": "account.changepassword.fields.confirmnewpassword.required",
+"v": "Password is required."
+},
+{
+"n": "account.changepassword.fields.newpassword",
+"v": "New password"
+},
+{
+"n": "account.changepassword.fields.newpassword.enteredpasswordsdonotmatch",
+"v": "The new password and confirmation password do not match."
+},
+{
+"n": "account.changepassword.fields.oldpassword",
+"v": "Old password"
+},
+{
+"n": "account.changepassword.fields.oldpassword.required",
+"v": "Old password is required."
+},
+{
+"n": "account.changepassword.mustbechanged",
+"v": "Your password must be changed for security purposes."
+},
+{
+"n": "account.changepassword.passwordisexpired",
+"v": "Your password has expired, please create a new one"
+},
+{
+"n": "account.changepassword.success",
+"v": "Password was changed"
+},
+{
+"n": "account.checkusernameavailability.available",
+"v": "Username available"
+},
+{
+"n": "account.checkusernameavailability.button",
+"v": "Check Availability"
+},
+{
+"n": "account.checkusernameavailability.currentusername",
+"v": "Current username"
+},
+{
+"n": "account.checkusernameavailability.enterusername",
+"v": "Please enter username"
+},
+{
+"n": "account.checkusernameavailability.notavailable",
+"v": "Username not available"
+},
+{
+"n": "account.companydetails",
+"v": "Company Details"
+},
+{
+"n": "account.customeraddresses",
+"v": "Addresses"
+},
+{
+"n": "account.customeraddresses.added",
+"v": "The new address has been added successfully."
+},
+{
+"n": "account.customeraddresses.addnew",
+"v": "Add new address"
+},
+{
+"n": "account.customeraddresses.edit",
+"v": "Edit address"
+},
+{
+"n": "account.customeraddresses.noaddresses",
+"v": "No addresses"
+},
+{
+"n": "account.customeraddresses.updated",
+"v": "The address has been updated successfully."
+},
+{
+"n": "account.customerinfo",
+"v": "Customer info"
+},
+{
+"n": "account.customerinfo.updated",
+"v": "The customer info has been updated successfully."
+},
+{
+"n": "account.customerinfo.verifyphonenumber",
+"v": "Verify phone number"
+},
+{
+"n": "account.customerorders",
+"v": "Orders"
+},
+{
+"n": "account.customerorders.noorders",
+"v": "No orders"
+},
+{
+"n": "account.customerorders.orderdate",
+"v": "Order Date"
+},
+{
+"n": "account.customerorders.orderdetails",
+"v": "Details"
+},
+{
+"n": "account.customerorders.ordernumber",
+"v": "Order Number"
+},
+{
+"n": "account.customerorders.orderstatus",
+"v": "Order status"
+},
+{
+"n": "account.customerorders.ordertotal",
+"v": "Order Total"
+},
+{
+"n": "account.customerorders.period",
+"v": "Orders from"
+},
+{
+"n": "account.customerorders.recurringorders",
+"v": "Recurring payments"
+},
+{
+"n": "account.customerorders.recurringorders.cancel",
+"v": "Cancel payment"
+},
+{
+"n": "account.customerorders.recurringorders.cycleinfo",
+"v": "Cycle info"
+},
+{
+"n": "account.customerorders.recurringorders.cyclesremaining",
+"v": "Cycles remaining"
+},
+{
+"n": "account.customerorders.recurringorders.initialorder",
+"v": "Initial order"
+},
+{
+"n": "account.customerorders.recurringorders.nextpayment",
+"v": "Next payment"
+},
+{
+"n": "account.customerorders.recurringorders.retrylastpayment",
+"v": "Retry last payment"
+},
+{
+"n": "account.customerorders.recurringorders.startdate",
+"v": "Start date"
+},
+{
+"n": "account.customerorders.recurringorders.totalcycles",
+"v": "Total cycles"
+},
+{
+"n": "account.customerorders.recurringorders.viewinitialorder",
+"v": "View order (Order number - {0})"
+},
+{
+"n": "account.customerorders.returnitems",
+"v": "Return Item(s)"
+},
+{
+"n": "account.customerorders.withdrawitems",
+"v": "Withdraw contract"
+},
+{
+"n": "account.customerproductreviews",
+"v": "My product reviews"
+},
+{
+"n": "account.customerproductreviews.approvalstatus.approved",
+"v": "Approved"
+},
+{
+"n": "account.customerproductreviews.approvalstatus.pending",
+"v": "Pending"
+},
+{
+"n": "account.customerproductreviews.norecords",
+"v": "You haven't written any reviews yet"
+},
+{
+"n": "account.customerproductreviews.productreviewfor",
+"v": "Product review for"
+},
+{
+"n": "account.customerrecurringpayments",
+"v": "Recurring payments"
+},
+{
+"n": "account.customerrecurringpayments.nopayments",
+"v": "No payments"
+},
+{
+"n": "account.customerreturnrequests",
+"v": "Return requests"
+},
+{
+"n": "account.customerreturnrequests.action",
+"v": "Return Action:"
+},
+{
+"n": "account.customerreturnrequests.comments",
+"v": "Your Comments:"
+},
+{
+"n": "account.customerreturnrequests.date",
+"v": "Date Requested:"
+},
+{
+"n": "account.customerreturnrequests.item",
+"v": "Returned Item:"
+},
+{
+"n": "account.customerreturnrequests.reason",
+"v": "Return Reason:"
+},
+{
+"n": "account.customerreturnrequests.title",
+"v": "Return #{0} - {1}"
+},
+{
+"n": "account.customerreturnrequests.uploadedfile",
+"v": "Uploaded file:"
+},
+{
+"n": "account.customerreturnrequests.uploadedfile.download",
+"v": "Download"
+},
+{
+"n": "account.customerreturnrequests.withdrawal.title",
+"v": "Withdrawal #{0} - {1}"
+},
+{
+"n": "account.customerreturnrequests.withdrawals",
+"v": "Withdrawals"
+},
+{
+"n": "account.downloadableproducts",
+"v": "Downloadable products"
+},
+{
+"n": "account.emailrevalidation",
+"v": "Email validation"
+},
+{
+"n": "account.emailrevalidation.alreadychanged",
+"v": "Your email already has been validated"
+},
+{
+"n": "account.emailrevalidation.changed",
+"v": "Your email has been validated"
+},
+{
+"n": "account.emailusernameerrors.emailalreadyexists",
+"v": "The email address is already in use"
+},
+{
+"n": "account.emailusernameerrors.emailtoolong",
+"v": "Email address is too long"
+},
+{
+"n": "account.emailusernameerrors.newemailisnotvalid",
+"v": "New email is not valid"
+},
+{
+"n": "account.emailusernameerrors.usernamealreadyexists",
+"v": "The username is already in use"
+},
+{
+"n": "account.emailusernameerrors.usernametoolong",
+"v": "Username is too long"
+},
+{
+"n": "account.fields.acceptprivacypolicy",
+"v": "I accept privacy policy"
+},
+{
+"n": "account.fields.acceptprivacypolicy.read",
+"v": "(read)"
+},
+{
+"n": "account.fields.acceptprivacypolicy.required",
+"v": "Please accept privacy policy"
+},
+{
+"n": "account.fields.city",
+"v": "City"
+},
+{
+"n": "account.fields.city.required",
+"v": "City is required"
+},
+{
+"n": "account.fields.company",
+"v": "Company name"
+},
+{
+"n": "account.fields.company.required",
+"v": "Company name is required"
+},
+{
+"n": "account.fields.confirmemail",
+"v": "Confirm email"
+},
+{
+"n": "account.fields.confirmemail.required",
+"v": "Email is required."
+},
+{
+"n": "account.fields.confirmpassword",
+"v": "Confirm password"
+},
+{
+"n": "account.fields.confirmpassword.required",
+"v": "Password is required."
+},
+{
+"n": "account.fields.country",
+"v": "Country"
+},
+{
+"n": "account.fields.country.required",
+"v": "Country is required"
+},
+{
+"n": "account.fields.county",
+"v": "County / region"
+},
+{
+"n": "account.fields.county.required",
+"v": "County / region is required."
+},
+{
+"n": "account.fields.dateofbirth",
+"v": "Date of birth"
+},
+{
+"n": "account.fields.dateofbirth.minimumage",
+"v": "You have to be {0}"
+},
+{
+"n": "account.fields.dateofbirth.required",
+"v": "Date of birth is required"
+},
+{
+"n": "account.fields.email",
+"v": "Email"
+},
+{
+"n": "account.fields.email.enteredemailsdonotmatch",
+"v": "The email and confirmation email do not match."
+},
+{
+"n": "account.fields.email.required",
+"v": "Email is required."
+},
+{
+"n": "account.fields.emailtorevalidate",
+"v": "New email"
+},
+{
+"n": "account.fields.emailtorevalidate.note",
+"v": "(not validated yet)"
+},
+{
+"n": "account.fields.fax",
+"v": "Fax"
+},
+{
+"n": "account.fields.fax.required",
+"v": "Fax is required"
+},
+{
+"n": "account.fields.firstname",
+"v": "First name"
+},
+{
+"n": "account.fields.firstname.required",
+"v": "First name is required."
+},
+{
+"n": "account.fields.gender",
+"v": "Gender"
+},
+{
+"n": "account.fields.gender.female",
+"v": "Female"
+},
+{
+"n": "account.fields.gender.male",
+"v": "Male"
+},
+{
+"n": "account.fields.gender.neutral",
+"v": "Neutral"
+},
+{
+"n": "account.fields.lastname",
+"v": "Last name"
+},
+{
+"n": "account.fields.lastname.required",
+"v": "Last name is required."
+},
+{
+"n": "account.fields.password",
+"v": "Password"
+},
+{
+"n": "account.fields.password.enteredpasswordsdonotmatch",
+"v": "The password and confirmation password do not match."
+},
+{
+"n": "account.fields.phone",
+"v": "Phone"
+},
+{
+"n": "account.fields.phone.notvalid",
+"v": "Phone number is not valid"
+},
+{
+"n": "account.fields.phone.required",
+"v": "Phone is required"
+},
+{
+"n": "account.fields.phone.status.notverified",
+"v": "Phone number is not verified"
+},
+{
+"n": "account.fields.signature",
+"v": "Signature"
+},
+{
+"n": "account.fields.stateprovince",
+"v": "State / province"
+},
+{
+"n": "account.fields.stateprovince.required",
+"v": "State / province is required"
+},
+{
+"n": "account.fields.streetaddress",
+"v": "Street address"
+},
+{
+"n": "account.fields.streetaddress.required",
+"v": "Street address is required"
+},
+{
+"n": "account.fields.streetaddress2",
+"v": "Street address 2"
+},
+{
+"n": "account.fields.streetaddress2.required",
+"v": "Street address 2 is required"
+},
+{
+"n": "account.fields.timezone",
+"v": "Time zone"
+},
+{
+"n": "account.fields.username",
+"v": "Username"
+},
+{
+"n": "account.fields.username.notvalid",
+"v": "Username is not valid"
+},
+{
+"n": "account.fields.username.required",
+"v": "Username is required."
+},
+{
+"n": "account.fields.vatnumber",
+"v": "VAT number"
+},
+{
+"n": "account.fields.vatnumber.note",
+"v": "NOTE: Enter VAT number with country code (e.g. GB 111 111 11)"
+},
+{
+"n": "account.fields.vatnumber.required",
+"v": "VAT number is required"
+},
+{
+"n": "account.fields.zippostalcode",
+"v": "Zip / postal code"
+},
+{
+"n": "account.fields.zippostalcode.required",
+"v": "Zip / postal code is required"
+},
+{
+"n": "account.gdpr",
+"v": "GDPR tools"
+},
+{
+"n": "account.gdpr.delete",
+"v": "Right to be Forgotten"
+},
+{
+"n": "account.gdpr.delete.button",
+"v": "Delete account"
+},
+{
+"n": "account.gdpr.delete.hint",
+"v": "You can use the button below to remove your personal and other data from our store. Keep in mind that this process will delete your account, so you will no longer be able to access or use it anymore."
+},
+{
+"n": "account.gdpr.export",
+"v": "Export personal Data"
+},
+{
+"n": "account.gdpr.export.button",
+"v": "Export"
+},
+{
+"n": "account.gdpr.export.hint",
+"v": "You can use the button below to download all the data we store and use for a better experience in our store."
+},
+{
+"n": "account.impersonatedas",
+"v": "Impersonated as {0}"
+},
+{
+"n": "account.impersonatedas.finish",
+"v": "finish impersonated session"
+},
+{
+"n": "account.impersonatedas.finish.hint",
+"v": "Click here to finish impersonated session."
+},
+{
+"n": "account.isalreadyexistsverifiedphonenumber",
+"v": "A customer with this verified phone number already exists."
+},
+{
+"n": "account.login",
+"v": "Log in"
+},
+{
+"n": "account.login.alreadylogin",
+"v": "You are already logged in as {0}. You may log in with another account."
+},
+{
+"n": "account.login.checkoutasguest",
+"v": "Checkout as Guest"
+},
+{
+"n": "account.login.checkoutasguestorregister",
+"v": "Checkout as a guest or register"
+},
+{
+"n": "account.login.emailmode",
+"v": "Login with email"
+},
+{
+"n": "account.login.fields.email",
+"v": "Email"
+},
+{
+"n": "account.login.fields.email.required",
+"v": "Please enter your email"
+},
+{
+"n": "account.login.fields.password",
+"v": "Password"
+},
+{
+"n": "account.login.fields.phone",
+"v": "Phone"
+},
+{
+"n": "account.login.fields.rememberme",
+"v": "Remember me?"
+},
+{
+"n": "account.login.fields.username",
+"v": "Username"
+},
+{
+"n": "account.login.forgotpassword",
+"v": "Forgot password?"
+},
+{
+"n": "account.login.loginbutton",
+"v": "Log in"
+},
+{
+"n": "account.login.newcustomer",
+"v": "New Customer"
+},
+{
+"n": "account.login.newcustomertext",
+"v": "By creating an account on our website, you will be able to shop faster, be up to date on an order's status, and keep track of the orders you have previously made."
+},
+{
+"n": "account.login.otploginsmstext",
+"v": "We'll send you a code via SMS to confirm your login."
+},
+{
+"n": "account.login.phone.notenabled",
+"v": "Phone login is not enabled."
+},
+{
+"n": "account.login.phone.required",
+"v": "Phone number is required"
+},
+{
+"n": "account.login.phonemode",
+"v": "Login with phone"
+},
+{
+"n": "account.login.returningcustomer",
+"v": "Returning Customer"
+},
+{
+"n": "account.login.unsuccessful",
+"v": "Login was unsuccessful. Please correct the errors and try again."
+},
+{
+"n": "account.login.welcome",
+"v": "Welcome, Please Sign In!"
+},
+{
+"n": "account.login.wrongcredentials",
+"v": "The credentials provided are incorrect"
+},
+{
+"n": "account.login.wrongcredentials.deleted",
+"v": "Customer is deleted"
+},
+{
+"n": "account.login.wrongcredentials.lockedout",
+"v": "Customer is locked out"
+},
+{
+"n": "account.login.wrongcredentials.notactive",
+"v": "Account is not active"
+},
+{
+"n": "account.logout",
+"v": "Log out"
+},
+{
+"n": "account.multifactorauthentication.description",
+"v": "<p>To activate multi-factor authentication for your account, you need: </p></br><ol><li>1. Activate the 'Is enabled' setting.</li><li>2. Choose one of the multi-factor authentication providers.</li><li>3. Save.</li><li>4. Configure the selected multi-factor authentication provider by following the instructions on the individual settings page of the selected provider.</li></ol></br><p> WARNING. After saving the selected provider, be sure to configure it, otherwise you will be denied access the next time you try to enter your account.</p>"
+},
+{
+"n": "account.multifactorauthentication.fields.isenabled",
+"v": "Is enabled"
+},
+{
+"n": "account.multifactorauthentication.providers",
+"v": "Authentication providers"
+},
+{
+"n": "account.multifactorauthentication.providers.noactive",
+"v": "No active providers"
+},
+{
+"n": "account.multifactorauthentication.settings",
+"v": "Settings"
+},
+{
+"n": "account.multifactorauthentication.warning.forceactivation",
+"v": "Enforce multi-factor authentication for all users is enabled."
+},
+{
+"n": "account.myaccount",
+"v": "My account"
+},
+{
+"n": "account.navigation",
+"v": "My account"
+},
+{
+"n": "account.options",
+"v": "Options"
+},
+{
+"n": "account.otpphoneverification.otpupdatephonesmstext",
+"v": "We'll send you a code via SMS to confirm the change of your phone number."
+},
+{
+"n": "account.passwordrecovery",
+"v": "Password recovery"
+},
+{
+"n": "account.passwordrecovery.changepasswordbutton",
+"v": "Recover"
+},
+{
+"n": "account.passwordrecovery.confirmnewpassword",
+"v": "Confirm password"
+},
+{
+"n": "account.passwordrecovery.confirmnewpassword.required",
+"v": "Password is required."
+},
+{
+"n": "account.passwordrecovery.email",
+"v": "Your email address"
+},
+{
+"n": "account.passwordrecovery.email.required",
+"v": "Enter your email"
+},
+{
+"n": "account.passwordrecovery.linkexpired",
+"v": "Your password recovery link is expired"
+},
+{
+"n": "account.passwordrecovery.newpassword",
+"v": "New password"
+},
+{
+"n": "account.passwordrecovery.newpassword.enteredpasswordsdonotmatch",
+"v": "The new password and confirmation password do not match."
+},
+{
+"n": "account.passwordrecovery.passwordalreadyhasbeenchanged",
+"v": "Your password already has been changed. For changing it once more, you need to again recover the password."
+},
+{
+"n": "account.passwordrecovery.passwordhasbeenchanged",
+"v": "Your password has been changed"
+},
+{
+"n": "account.passwordrecovery.recoverbutton",
+"v": "Recover"
+},
+{
+"n": "account.passwordrecovery.sendemailmessage",
+"v": "If there is an account associated with {0}, you will receive an email with a link to reset your password."
+},
+{
+"n": "account.passwordrecovery.tooltip",
+"v": "Please enter your email address below. You will receive a link to reset your password."
+},
+{
+"n": "account.passwordrecovery.wrongtoken",
+"v": "Wrong password recovery token"
+},
+{
+"n": "account.preferences",
+"v": "Preferences"
+},
+{
+"n": "account.register",
+"v": "Register"
+},
+{
+"n": "account.register.button",
+"v": "Register"
+},
+{
+"n": "account.register.errors.emailalreadyexists",
+"v": "The specified email already exists"
+},
+{
+"n": "account.register.errors.emailisnotprovided",
+"v": "Email is required."
+},
+{
+"n": "account.register.errors.passwordisnotprovided",
+"v": "Password is not provided"
+},
+{
+"n": "account.register.errors.usernamealreadyexists",
+"v": "The specified username already exists"
+},
+{
+"n": "account.register.errors.usernameisnotprovided",
+"v": "Username is required."
+},
+{
+"n": "account.register.otpregistersmstext",
+"v": "We'll send you a code via SMS to complete registration."
+},
+{
+"n": "account.register.result.adminapproval",
+"v": "Your account will be activated after approving by administrator."
+},
+{
+"n": "account.register.result.continue",
+"v": "Continue"
+},
+{
+"n": "account.register.result.disabled",
+"v": "Registration not allowed. You can edit this in the admin area."
+},
+{
+"n": "account.register.result.emailvalidation",
+"v": "Your registration has been successfully completed. You have just been sent an email containing activation instructions."
+},
+{
+"n": "account.register.result.standard",
+"v": "Your registration completed"
+},
+{
+"n": "account.rewardpoints",
+"v": "Reward points"
+},
+{
+"n": "account.subscribetonewsletter",
+"v": "Subscribe to newsletter"
+},
+{
+"n": "account.useragreement",
+"v": "User agreement"
+},
+{
+"n": "account.vendorinfo",
+"v": "Vendor info"
+},
+{
+"n": "account.vendorinfo.description",
+"v": "Description"
+},
+{
+"n": "account.vendorinfo.email",
+"v": "Email"
+},
+{
+"n": "account.vendorinfo.email.required",
+"v": "Email is required."
+},
+{
+"n": "account.vendorinfo.name",
+"v": "Name"
+},
+{
+"n": "account.vendorinfo.name.required",
+"v": "Vendor name is required."
+},
+{
+"n": "account.vendorinfo.picture",
+"v": "Picture"
+},
+{
+"n": "account.vendorinfo.picture.errormessage",
+"v": "You can add only picture file"
+},
+{
+"n": "account.vendorinfo.picture.remove",
+"v": "Remove picture"
+},
+{
+"n": "account.youraddress",
+"v": "Your Address"
+},
+{
+"n": "account.yourcontactinformation",
+"v": "Your Contact Information"
+},
+{
+"n": "account.yourpassword",
+"v": "Your Password"
+},
+{
+"n": "account.yourpersonaldetails",
+"v": "Your Personal Details"
+},
+{
+"n": "address",
+"v": "Address"
+},
+{
+"n": "address.fields.address1",
+"v": "Address 1"
+},
+{
+"n": "address.fields.address1.required",
+"v": "Address 1 is required."
+},
+{
+"n": "address.fields.address2",
+"v": "Address 2"
+},
+{
+"n": "address.fields.address2.required",
+"v": "Address 2 is required."
+},
+{
+"n": "address.fields.city",
+"v": "City"
+},
+{
+"n": "address.fields.city.required",
+"v": "City is required."
+},
+{
+"n": "address.fields.company",
+"v": "Company"
+},
+{
+"n": "address.fields.company.required",
+"v": "Company is required."
+},
+{
+"n": "address.fields.country",
+"v": "Country"
+},
+{
+"n": "address.fields.country.required",
+"v": "Country is required."
+},
+{
+"n": "address.fields.county",
+"v": "County / region"
+},
+{
+"n": "address.fields.county.required",
+"v": "County / region is required."
+},
+{
+"n": "address.fields.email",
+"v": "Email"
+},
+{
+"n": "address.fields.email.required",
+"v": "Email is required."
+},
+{
+"n": "address.fields.faxnumber",
+"v": "Fax number"
+},
+{
+"n": "address.fields.faxnumber.required",
+"v": "Fax number is required."
+},
+{
+"n": "address.fields.firstname",
+"v": "First name"
+},
+{
+"n": "address.fields.firstname.required",
+"v": "First name is required."
+},
+{
+"n": "address.fields.lastname",
+"v": "Last name"
+},
+{
+"n": "address.fields.lastname.required",
+"v": "Last name is required."
+},
+{
+"n": "address.fields.phonenumber",
+"v": "Phone number"
+},
+{
+"n": "address.fields.phonenumber.required",
+"v": "Phone number is required."
+},
+{
+"n": "address.fields.stateprovince",
+"v": "State / province"
+},
+{
+"n": "address.fields.stateprovince.required",
+"v": "State / province is required."
+},
+{
+"n": "address.fields.zippostalcode",
+"v": "Zip / postal code"
+},
+{
+"n": "address.fields.zippostalcode.required",
+"v": "Zip / postal code is required."
+},
+{
+"n": "address.lineformat",
+"v": "{0}{1}{2}{3}{4}{5}{6}"
+},
+{
+"n": "address.other",
+"v": "Other"
+},
+{
+"n": "address.selectcountry",
+"v": "Select country"
+},
+{
+"n": "address.selectstate",
+"v": "Select state"
+},
+{
+"n": "admin",
+"v": "Admin"
+},
+{
+"n": "ajaxcart.failure",
+"v": "Failed to add the product. Please refresh the page and try one more time."
+},
+{
+"n": "artificialintelligence.createproductfailed",
+"v": "<p style='color:red'>The request to the artificial intelligence service ended with the \\\"<strong>{0}</strong>\\\" error, you can see the details in the <a href='/Admin/Log/List' target='_blank'>logs</a><p>"
+},
+{
+"n": "artificialintelligence.toneofvoice.expert",
+"v": "strong expert tone of voice"
+},
+{
+"n": "artificialintelligence.toneofvoice.supportive",
+"v": "supportive and polite tone of voice"
+},
+{
+"n": "backinstocksubscriptions.alreadysubscribed",
+"v": "You're already subscribed for this product back in stock notification"
+},
+{
+"n": "backinstocksubscriptions.maxsubscriptions",
+"v": "You cannot subscribe. Maximum number of allowed subscriptions is {0}"
+},
+{
+"n": "backinstocksubscriptions.notallowed",
+"v": "Subscriptions are not allowed for this product"
+},
+{
+"n": "backinstocksubscriptions.notification.subscribed",
+"v": "You've successfully subscribed"
+},
+{
+"n": "backinstocksubscriptions.notification.unsubscribed",
+"v": "You've successfully unsubscribed"
+},
+{
+"n": "backinstocksubscriptions.notifyme",
+"v": "Notify me"
+},
+{
+"n": "backinstocksubscriptions.notifymewhenavailable",
+"v": "Notify me when available"
+},
+{
+"n": "backinstocksubscriptions.onlyregistered",
+"v": "Only registered customers can use this feature"
+},
+{
+"n": "backinstocksubscriptions.popuptitle",
+"v": "Receive an email when this arrives in stock"
+},
+{
+"n": "backinstocksubscriptions.tooltip",
+"v": "You'll receive a one-time email when this product is available for ordering again. We will not send you any other emails or add you to our newsletter; you will only be emailed about this product!"
+},
+{
+"n": "backinstocksubscriptions.unsubscribe",
+"v": "Unsubscribe"
+},
+{
+"n": "bestsellers",
+"v": "Bestsellers"
+},
+{
+"n": "blog",
+"v": "Blog"
+},
+{
+"n": "blog.archive",
+"v": "Blog archive"
+},
+{
+"n": "blog.comments",
+"v": "Comments"
+},
+{
+"n": "blog.comments.commenttext",
+"v": "Comment"
+},
+{
+"n": "blog.comments.commenttext.required",
+"v": "Enter comment"
+},
+{
+"n": "blog.comments.createdon",
+"v": "Created on"
+},
+{
+"n": "blog.comments.leaveyourcomment",
+"v": "Leave your comment"
+},
+{
+"n": "blog.comments.onlyregisteredusersleavecomments",
+"v": "Only registered users can leave comments."
+},
+{
+"n": "blog.comments.seeafterapproving",
+"v": "Blog comment is successfully added. You will see it after approving by a store administrator."
+},
+{
+"n": "blog.comments.submitbutton",
+"v": "New comment"
+},
+{
+"n": "blog.comments.successfullyadded",
+"v": "Blog comment is successfully added."
+},
+{
+"n": "blog.commentslink",
+"v": "Comments ({0:d})"
+},
+{
+"n": "blog.filteredbymonth",
+"v": "Blog posts of '{0}' '{1}'"
+},
+{
+"n": "blog.moreinfo",
+"v": "details"
+},
+{
+"n": "blog.rss",
+"v": "RSS"
+},
+{
+"n": "blog.rss.hint",
+"v": "Click here to be informed automatically when we add new items to our site."
+},
+{
+"n": "blog.tagcloud",
+"v": "Popular blog tags"
+},
+{
+"n": "blog.taggedwith",
+"v": "Blog posts tagged with '{0}'"
+},
+{
+"n": "blog.tags",
+"v": "Tags"
+},
+{
+"n": "catalog.orderby",
+"v": "Sort by"
+},
+{
+"n": "catalog.orderby.label",
+"v": "Select product sort order"
+},
+{
+"n": "catalog.pagesize",
+"v": "Display"
+},
+{
+"n": "catalog.pagesize.label",
+"v": "Select number of products per page"
+},
+{
+"n": "catalog.pagesize.perpage",
+"v": "per page"
+},
+{
+"n": "catalog.products.noresult",
+"v": "No products were found that matched your criteria."
+},
+{
+"n": "catalog.viewmode",
+"v": "View as"
+},
+{
+"n": "catalog.viewmode.grid",
+"v": "Grid"
+},
+{
+"n": "catalog.viewmode.list",
+"v": "List"
+},
+{
+"n": "categories",
+"v": "Categories"
+},
+{
+"n": "categories.breadcrumb.top",
+"v": "Home"
+},
+{
+"n": "categories.totalproducts",
+"v": "({0})"
+},
+{
+"n": "checkgiftcard.giftcardcouponcode.button",
+"v": "Check gift card"
+},
+{
+"n": "checkgiftcardbalance",
+"v": "Check gift card balance"
+},
+{
+"n": "checkgiftcardbalance.giftcardcouponcode.empty",
+"v": "Coupon code is empty."
+},
+{
+"n": "checkgiftcardbalance.giftcardcouponcode.invalid",
+"v": "Coupon code is not valid."
+},
+{
+"n": "checkout",
+"v": "Checkout"
+},
+{
+"n": "checkout.address.notfound",
+"v": "Address can''t be loaded"
+},
+{
+"n": "checkout.addresses.invalid",
+"v": "You have {0} invalid address(es)"
+},
+{
+"n": "checkout.billingaddress",
+"v": "Billing address"
+},
+{
+"n": "checkout.billtothisaddress",
+"v": "Bill to this address"
+},
+{
+"n": "checkout.button",
+"v": "Checkout"
+},
+{
+"n": "checkout.confirmbutton",
+"v": "Confirm"
+},
+{
+"n": "checkout.confirmorder",
+"v": "Confirm order"
+},
+{
+"n": "checkout.confirmyourorder",
+"v": "Confirm your order"
+},
+{
+"n": "checkout.disabled",
+"v": "Sorry, checkout process is temporary disabled"
+},
+{
+"n": "checkout.editaddress",
+"v": "Edit address"
+},
+{
+"n": "checkout.enterbillingaddress",
+"v": "Enter billing address"
+},
+{
+"n": "checkout.entershippingaddress",
+"v": "Enter shipping address"
+},
+{
+"n": "checkout.minorderplacementinterval",
+"v": "Please wait several seconds before placing a new order (already placed another order several seconds ago)."
+},
+{
+"n": "checkout.minordersubtotalamount",
+"v": "Minimum order sub-total amount is {0}"
+},
+{
+"n": "checkout.minordertotalamount",
+"v": "Minimum order total amount is {0}"
+},
+{
+"n": "checkout.newaddress",
+"v": "New Address"
+},
+{
+"n": "checkout.nextbutton",
+"v": "Next"
+},
+{
+"n": "checkout.nopaymentmethods",
+"v": "No payment methods available"
+},
+{
+"n": "checkout.ordernumber",
+"v": "Order number"
+},
+{
+"n": "checkout.ordersummary",
+"v": "Order summary"
+},
+{
+"n": "checkout.orenternewaddress",
+"v": "Or enter new address"
+},
+{
+"n": "checkout.paymenterror",
+"v": "Payment error: {0}"
+},
+{
+"n": "checkout.paymentinfo",
+"v": "Payment information"
+},
+{
+"n": "checkout.paymentmethod",
+"v": "Payment method"
+},
+{
+"n": "checkout.pickuppoints",
+"v": "Pickup"
+},
+{
+"n": "checkout.pickuppoints.description",
+"v": "Pick up your items at the store"
+},
+{
+"n": "checkout.pickuppoints.name",
+"v": "Pickup at {0}"
+},
+{
+"n": "checkout.pickuppoints.notavailable",
+"v": "Pickup points could not be loaded"
+},
+{
+"n": "checkout.pickuppoints.nullname",
+"v": "Pickup"
+},
+{
+"n": "checkout.pickuppoints.selectpickuppoint",
+"v": "Select pickup point"
+},
+{
+"n": "checkout.placedorderdetails",
+"v": "Click here for order details."
+},
+{
+"n": "checkout.progress.address",
+"v": "Address"
+},
+{
+"n": "checkout.progress.cart",
+"v": "Cart"
+},
+{
+"n": "checkout.progress.complete",
+"v": "Complete"
+},
+{
+"n": "checkout.progress.confirm",
+"v": "Confirm"
+},
+{
+"n": "checkout.progress.payment",
+"v": "Payment"
+},
+{
+"n": "checkout.progress.shipping",
+"v": "Shipping"
+},
+{
+"n": "checkout.selectbillingaddress",
+"v": "Select billing address"
+},
+{
+"n": "checkout.selectbillingaddressorenternewone",
+"v": "Select a billing address from your address book or enter a new address."
+},
+{
+"n": "checkout.selectdesireddeliverydate",
+"v": "Select desired delivery date"
+},
+{
+"n": "checkout.selectpaymentmethod",
+"v": "Select payment method"
+},
+{
+"n": "checkout.selectpaymentmethod.methodandfee",
+"v": "{0} ({1})"
+},
+{
+"n": "checkout.selectshippingaddress",
+"v": "Select shipping address"
+},
+{
+"n": "checkout.selectshippingaddressorenternewone",
+"v": "Select a shipping address from your address book or enter a new address."
+},
+{
+"n": "checkout.selectshippingmethod",
+"v": "Select shipping method"
+},
+{
+"n": "checkout.selectshippingmethod.methodandfee",
+"v": "{0} ({1})"
+},
+{
+"n": "checkout.shippingaddress",
+"v": "Shipping address"
+},
+{
+"n": "checkout.shippingisnotallowed",
+"v": "Shipping is not allowed"
+},
+{
+"n": "checkout.shippingmethod",
+"v": "Shipping method"
+},
+{
+"n": "checkout.shippingmethod.shippingfrommultiplelocations",
+"v": "Please note that your order will be shipped from multiple locations"
+},
+{
+"n": "checkout.shippingoptioncouldnotbeloaded",
+"v": "Shipping options could not be loaded"
+},
+{
+"n": "checkout.shiptosameaddress",
+"v": "Ship to the same address"
+},
+{
+"n": "checkout.shiptothisaddress",
+"v": "Ship to this address"
+},
+{
+"n": "checkout.submittingorder",
+"v": "Submitting order information..."
+},
+{
+"n": "checkout.termsofservice",
+"v": "Terms of service"
+},
+{
+"n": "checkout.termsofservice.iaccept",
+"v": "I agree with the terms of service and I adhere to them unconditionally"
+},
+{
+"n": "checkout.termsofservice.pleaseaccept",
+"v": "Please accept the terms of service before the next step."
+},
+{
+"n": "checkout.termsofservice.read",
+"v": "(read)"
+},
+{
+"n": "checkout.thankyou",
+"v": "Thank you"
+},
+{
+"n": "checkout.thankyou.continue",
+"v": "Continue"
+},
+{
+"n": "checkout.userewardpoints",
+"v": "Use my reward points, {0} of {1} reward points ({2}) available for this order"
+},
+{
+"n": "checkout.vatnumber",
+"v": "VAT number"
+},
+{
+"n": "checkout.vatnumber.disabled",
+"v": "VAT number can be entered (on the <a href=\"{0}\">customer info page</a>) and used only after registration"
+},
+{
+"n": "checkout.vatnumber.warning",
+"v": "VAT number is {0}"
+},
+{
+"n": "checkout.yourorderhasbeensuccessfullyprocessed",
+"v": "Your order has been successfully processed!"
+},
+{
+"n": "common.addnew",
+"v": "Add new"
+},
+{
+"n": "common.all",
+"v": "All"
+},
+{
+"n": "common.areyousure",
+"v": "Are you sure?"
+},
+{
+"n": "common.back",
+"v": "Back"
+},
+{
+"n": "common.cancel",
+"v": "Cancel"
+},
+{
+"n": "common.close",
+"v": "Close"
+},
+{
+"n": "common.config",
+"v": "Config"
+},
+{
+"n": "common.confirm",
+"v": "Confirm"
+},
+{
+"n": "common.continue",
+"v": "Continue"
+},
+{
+"n": "common.day",
+"v": "Day"
+},
+{
+"n": "common.delete",
+"v": "Delete"
+},
+{
+"n": "common.deleteconfirmation",
+"v": "Are you sure you want to delete this item?"
+},
+{
+"n": "common.edit",
+"v": "Edit"
+},
+{
+"n": "common.error",
+"v": "Error"
+},
+{
+"n": "common.fileuploader.browse",
+"v": "Browse"
+},
+{
+"n": "common.fileuploader.downloaduploadedfile",
+"v": "Download"
+},
+{
+"n": "common.fileuploader.dropfiles",
+"v": "Drop files here to upload"
+},
+{
+"n": "common.fileuploader.processing",
+"v": "Uploading..."
+},
+{
+"n": "common.fileuploader.removedownload",
+"v": "Remove"
+},
+{
+"n": "common.hide",
+"v": "Hide"
+},
+{
+"n": "common.loadingnextstep",
+"v": "Loading next step..."
+},
+{
+"n": "common.managepage",
+"v": "Manage this page"
+},
+{
+"n": "common.month",
+"v": "Month"
+},
+{
+"n": "common.no",
+"v": "No"
+},
+{
+"n": "common.nocancel",
+"v": "No, cancel"
+},
+{
+"n": "common.notification",
+"v": "Notification"
+},
+{
+"n": "common.ok",
+"v": "OK"
+},
+{
+"n": "common.relativedatetime.past",
+"v": "{0} ago"
+},
+{
+"n": "common.remove",
+"v": "Remove"
+},
+{
+"n": "common.save",
+"v": "Save"
+},
+{
+"n": "common.search",
+"v": "Search"
+},
+{
+"n": "common.show",
+"v": "Show"
+},
+{
+"n": "common.upload",
+"v": "Upload"
+},
+{
+"n": "common.view",
+"v": "View"
+},
+{
+"n": "common.wait",
+"v": "Wait..."
+},
+{
+"n": "common.warning",
+"v": "Warning"
+},
+{
+"n": "common.wrongcaptchamessage",
+"v": "The reCAPTCHA response is invalid or malformed. Please try again."
+},
+{
+"n": "common.wrongemail",
+"v": "Wrong email"
+},
+{
+"n": "common.year",
+"v": "Year"
+},
+{
+"n": "common.yes",
+"v": "Yes"
+},
+{
+"n": "contactus",
+"v": "Contact us"
+},
+{
+"n": "contactus.button",
+"v": "Submit"
+},
+{
+"n": "contactus.email",
+"v": "Your email"
+},
+{
+"n": "contactus.email.hint",
+"v": "Enter your email address."
+},
+{
+"n": "contactus.email.required",
+"v": "Enter email"
+},
+{
+"n": "contactus.enquiry",
+"v": "Enquiry"
+},
+{
+"n": "contactus.enquiry.hint",
+"v": "Enter your enquiry."
+},
+{
+"n": "contactus.enquiry.required",
+"v": "Enter enquiry"
+},
+{
+"n": "contactus.fullname",
+"v": "Your name"
+},
+{
+"n": "contactus.fullname.hint",
+"v": "Enter your name."
+},
+{
+"n": "contactus.fullname.required",
+"v": "Enter your name"
+},
+{
+"n": "contactus.selectattribute",
+"v": "Please select {0}"
+},
+{
+"n": "contactus.subject",
+"v": "Subject"
+},
+{
+"n": "contactus.subject.hint",
+"v": "Enter subject."
+},
+{
+"n": "contactus.subject.required",
+"v": "Please enter subject"
+},
+{
+"n": "contactus.yourenquiryhasbeensent",
+"v": "Your enquiry has been successfully sent to the store owner."
+},
+{
+"n": "contactvendor",
+"v": "Contact vendor"
+},
+{
+"n": "content.copyrightnotice",
+"v": "Copyright &copy; {0} {1}. All rights reserved."
+},
+{
+"n": "currencies",
+"v": "Currencies"
+},
+{
+"n": "currency.selector.label",
+"v": "Currency selector"
+},
+{
+"n": "currency.selector.text.pattern",
+"v": "{0}, {1}"
+},
+{
+"n": "customer.fullnameformat",
+"v": "{0} {1}"
+},
+{
+"n": "customer.guest",
+"v": "Guest"
+},
+{
+"n": "downloadableproducts.fields.date",
+"v": "Date"
+},
+{
+"n": "downloadableproducts.fields.download",
+"v": "Download"
+},
+{
+"n": "downloadableproducts.fields.download.na",
+"v": "n/a"
+},
+{
+"n": "downloadableproducts.fields.downloadlicense",
+"v": "Download license"
+},
+{
+"n": "downloadableproducts.fields.order",
+"v": "Order #"
+},
+{
+"n": "downloadableproducts.fields.product",
+"v": "Product"
+},
+{
+"n": "downloadableproducts.iagree",
+"v": "I agree"
+},
+{
+"n": "downloadableproducts.noitems",
+"v": "There are no downloadable products"
+},
+{
+"n": "downloadableproducts.reachedmaximumnumber",
+"v": "You have reached maximum number of downloads {0}"
+},
+{
+"n": "downloadableproducts.useragreement",
+"v": "User agreement"
+},
+{
+"n": "enums.nop.core.domain.catalog.productsortingenum.createdon",
+"v": "Created on"
+},
+{
+"n": "enums.nop.core.domain.catalog.productsortingenum.nameasc",
+"v": "Name: A to Z"
+},
+{
+"n": "enums.nop.core.domain.catalog.productsortingenum.namedesc",
+"v": "Name: Z to A"
+},
+{
+"n": "enums.nop.core.domain.catalog.productsortingenum.position",
+"v": "Position"
+},
+{
+"n": "enums.nop.core.domain.catalog.productsortingenum.priceasc",
+"v": "Price: Low to High"
+},
+{
+"n": "enums.nop.core.domain.catalog.productsortingenum.pricedesc",
+"v": "Price: High to Low"
+},
+{
+"n": "enums.nop.core.domain.orders.orderstatus.cancelled",
+"v": "Cancelled"
+},
+{
+"n": "enums.nop.core.domain.orders.orderstatus.complete",
+"v": "Complete"
+},
+{
+"n": "enums.nop.core.domain.orders.orderstatus.pending",
+"v": "Pending"
+},
+{
+"n": "enums.nop.core.domain.orders.orderstatus.processing",
+"v": "Processing"
+},
+{
+"n": "enums.nop.core.domain.payments.paymentstatus.authorized",
+"v": "Authorized"
+},
+{
+"n": "enums.nop.core.domain.payments.paymentstatus.paid",
+"v": "Paid"
+},
+{
+"n": "enums.nop.core.domain.payments.paymentstatus.partiallyrefunded",
+"v": "Partially refunded"
+},
+{
+"n": "enums.nop.core.domain.payments.paymentstatus.pending",
+"v": "Pending"
+},
+{
+"n": "enums.nop.core.domain.payments.paymentstatus.refunded",
+"v": "Refunded"
+},
+{
+"n": "enums.nop.core.domain.payments.paymentstatus.voided",
+"v": "Voided"
+},
+{
+"n": "enums.nop.core.domain.shipping.shippingstatus.delivered",
+"v": "Delivered"
+},
+{
+"n": "enums.nop.core.domain.shipping.shippingstatus.notyetshipped",
+"v": "Not yet shipped"
+},
+{
+"n": "enums.nop.core.domain.shipping.shippingstatus.partiallyshipped",
+"v": "Partially shipped"
+},
+{
+"n": "enums.nop.core.domain.shipping.shippingstatus.shipped",
+"v": "Shipped"
+},
+{
+"n": "enums.nop.core.domain.shipping.shippingstatus.shippingnotrequired",
+"v": "Shipping not required"
+},
+{
+"n": "enums.nop.core.domain.tax.taxdisplaytype.excludingtax",
+"v": "Excluding tax"
+},
+{
+"n": "enums.nop.core.domain.tax.taxdisplaytype.includingtax",
+"v": "Including tax"
+},
+{
+"n": "eucookielaw.description",
+"v": "On 26 May 2011, the rules about cookies on websites changed. This site uses cookies. One or more of the cookies we use is essential for parts of this website to operate and has already been set. You may delete and block all cookies from this site, but parts of the site will not work. To find out more about cookies used on this website and how to delete cookies, see our privacy policy"
+},
+{
+"n": "eucookielaw.description2",
+"v": "Cookies help us deliver our services. By using our services, you agree to our use of cookies."
+},
+{
+"n": "eucookielaw.learnmore",
+"v": "Learn more"
+},
+{
+"n": "filtering.manufacturerfilter",
+"v": "Filter by manufacturer"
+},
+{
+"n": "filtering.pricerangefilter",
+"v": "Filter by price"
+},
+{
+"n": "filtering.specificationfilter",
+"v": "Filter by attributes"
+},
+{
+"n": "footer.followus",
+"v": "Follow us"
+},
+{
+"n": "footer.followus.facebook",
+"v": "Facebook"
+},
+{
+"n": "footer.followus.instagram",
+"v": "Instagram"
+},
+{
+"n": "footer.followus.pinterest",
+"v": "Pinterest"
+},
+{
+"n": "footer.followus.rss",
+"v": "RSS"
+},
+{
+"n": "footer.followus.snapchat",
+"v": "Snapchat"
+},
+{
+"n": "footer.followus.tiktok",
+"v": "TikTok"
+},
+{
+"n": "footer.followus.tumblr",
+"v": "Tumblr"
+},
+{
+"n": "footer.followus.x",
+"v": "X"
+},
+{
+"n": "footer.followus.youtube",
+"v": "YouTube"
+},
+{
+"n": "footer.taxshipping.excltax",
+"v": "All prices are entered excluding tax. Excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "footer.taxshipping.incltax",
+"v": "All prices are entered including tax. Excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "formattedattributes.priceadjustment",
+"v": " [{0}{1}{2}]"
+},
+{
+"n": "gdpr.consent.newsletter",
+"v": "Newsletter"
+},
+{
+"n": "gdpr.consent.privacypolicy",
+"v": "Privacy policy"
+},
+{
+"n": "gdpr.deleterequested",
+"v": "Requested to delete account"
+},
+{
+"n": "gdpr.deleterequested.success",
+"v": "We'll process your request as soon as possible"
+},
+{
+"n": "gdpr.exported",
+"v": "Exported personal data"
+},
+{
+"n": "giftcardattribute.for.physical",
+"v": "For: {0}"
+},
+{
+"n": "giftcardattribute.for.virtual",
+"v": "For: {0} <{1}>"
+},
+{
+"n": "giftcardattribute.from.physical",
+"v": "From: {0}"
+},
+{
+"n": "giftcardattribute.from.virtual",
+"v": "From: {0} <{1}>"
+},
+{
+"n": "header.skipnavigation.text",
+"v": "Skip navigation"
+},
+{
+"n": "homepage",
+"v": "Home page"
+},
+{
+"n": "homepage.products",
+"v": "Featured products"
+},
+{
+"n": "honeypot.botdetected",
+"v": "A bot detected. Honeypot."
+},
+{
+"n": "languages",
+"v": "Languages"
+},
+{
+"n": "languages.selector.label",
+"v": "Languages selector"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.applyvendoraccount",
+"v": "Apply for vendor account"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.blog",
+"v": "Blog"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.cart",
+"v": "Shopping cart"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.checkgiftcardbalance",
+"v": "Check gift card balance"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.compareproducts",
+"v": "Compare products list"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.contactus",
+"v": "Contact us"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.customeraddresses",
+"v": "Addresses"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.customerinfo",
+"v": "My account"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.customerorders",
+"v": "Orders"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.homepage",
+"v": "Homepage"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.login",
+"v": "Login"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.manufacturers",
+"v": "Manufacturers"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.newproducts",
+"v": "New products"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.producttags",
+"v": "Product tags"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.recentlyviewedproducts",
+"v": "Recently viewed products"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.search",
+"v": "Search"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.sitemap",
+"v": "Sitemap"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.vendors",
+"v": "Vendors"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.wishlist",
+"v": "Wishlist"
+},
+{
+"n": "literals.nop.core.http.noproutenames.general.withdrawalrequestform",
+"v": "Withdraw contract"
+},
+{
+"n": "manufacturers",
+"v": "Manufacturers"
+},
+{
+"n": "manufacturers.list",
+"v": "Manufacturer List"
+},
+{
+"n": "manufacturers.viewall",
+"v": "View all"
+},
+{
+"n": "media.category.imagealternatetextformat",
+"v": "Picture for category {0}"
+},
+{
+"n": "media.category.imagelinktitleformat",
+"v": "Show products in category {0}"
+},
+{
+"n": "media.magnificpopup.close",
+"v": "Close (Esc)"
+},
+{
+"n": "media.magnificpopup.counter",
+"v": "%curr% of %total%"
+},
+{
+"n": "media.magnificpopup.loading",
+"v": "Loading..."
+},
+{
+"n": "media.magnificpopup.next",
+"v": "Next (Right arrow key)"
+},
+{
+"n": "media.magnificpopup.previous",
+"v": "Previous (Left arrow key)"
+},
+{
+"n": "media.manufacturer.imagealternatetextformat",
+"v": "Picture for manufacturer {0}"
+},
+{
+"n": "media.manufacturer.imagelinktitleformat",
+"v": "Show products manufactured by {0}"
+},
+{
+"n": "media.product.imagealternatetextformat",
+"v": "Picture of {0}"
+},
+{
+"n": "media.product.imagealternatetextformat.details",
+"v": "Picture of {0}"
+},
+{
+"n": "media.product.imagelinktitleformat",
+"v": "Show details for {0}"
+},
+{
+"n": "media.product.imagelinktitleformat.details",
+"v": "Picture of {0}"
+},
+{
+"n": "media.product.videotitleformat",
+"v": "Video of {0}"
+},
+{
+"n": "media.vendor.imagealternatetextformat",
+"v": "Picture for vendor {0}"
+},
+{
+"n": "media.vendor.imagelinktitleformat",
+"v": "Show products of vendor {0}"
+},
+{
+"n": "menu",
+"v": "Menu"
+},
+{
+"n": "messages.order.giftcardinfo",
+"v": "Gift card ({0}):"
+},
+{
+"n": "messages.order.ordertotal",
+"v": "Order Total:"
+},
+{
+"n": "messages.order.paymentmethodadditionalfee",
+"v": "Payment method additional fee:"
+},
+{
+"n": "messages.order.product(s)",
+"v": "Product(s)"
+},
+{
+"n": "messages.order.product(s).download",
+"v": "Download"
+},
+{
+"n": "messages.order.product(s).license",
+"v": "Download license"
+},
+{
+"n": "messages.order.product(s).name",
+"v": "Name"
+},
+{
+"n": "messages.order.product(s).price",
+"v": "Price"
+},
+{
+"n": "messages.order.product(s).quantity",
+"v": "Quantity"
+},
+{
+"n": "messages.order.product(s).sku",
+"v": "SKU: {0}"
+},
+{
+"n": "messages.order.product(s).total",
+"v": "Total"
+},
+{
+"n": "messages.order.rewardpoints",
+"v": "{0} reward points:"
+},
+{
+"n": "messages.order.shipping",
+"v": "Shipping:"
+},
+{
+"n": "messages.order.subtotal",
+"v": "Sub-Total:"
+},
+{
+"n": "messages.order.subtotaldiscount",
+"v": "Discount:"
+},
+{
+"n": "messages.order.tax",
+"v": "Tax:"
+},
+{
+"n": "messages.order.taxrateline",
+"v": "Tax {0}%:"
+},
+{
+"n": "messages.order.totaldiscount",
+"v": "Discount:"
+},
+{
+"n": "multifactorauthentication.notification.selectedmethodisnotactive",
+"v": "The multi-factor authentication provider specified in your account settings has been deactivated. Please contact your administrator."
+},
+{
+"n": "newsletter.email.placeholder",
+"v": "Enter your email here..."
+},
+{
+"n": "newsletter.email.wrong",
+"v": "Enter valid email"
+},
+{
+"n": "newsletter.options.send",
+"v": "Send"
+},
+{
+"n": "newsletter.options.subscribe",
+"v": "Subscribe"
+},
+{
+"n": "newsletter.options.unsubscribe",
+"v": "Unsubscribe"
+},
+{
+"n": "newsletter.resultactivated",
+"v": "Your subscription has been activated."
+},
+{
+"n": "newsletter.resultdeactivated",
+"v": "Your subscription has been deactivated."
+},
+{
+"n": "newsletter.subscribe",
+"v": "Sign up for our newsletter"
+},
+{
+"n": "newsletter.subscribeemailsent",
+"v": "Thank you for signing up! A verification email has been sent. We appreciate your interest."
+},
+{
+"n": "newsletter.title",
+"v": "Newsletter"
+},
+{
+"n": "newsletter.unsubscribeemailsent",
+"v": "A verification email has been sent. Thank you!"
+},
+{
+"n": "order.billingaddress",
+"v": "Billing Address"
+},
+{
+"n": "order.cancel",
+"v": "Cancel order"
+},
+{
+"n": "order.cancel.failed",
+"v": "Failed to cancel order"
+},
+{
+"n": "order.cancelled",
+"v": "Order has been cancelled"
+},
+{
+"n": "order.email",
+"v": "Email"
+},
+{
+"n": "order.fax",
+"v": "Fax"
+},
+{
+"n": "order.getpdfinvoice",
+"v": "PDF Invoice"
+},
+{
+"n": "order.giftcardinfo",
+"v": "Gift card ({0})"
+},
+{
+"n": "order.notes",
+"v": "Note(s)"
+},
+{
+"n": "order.notes.createdon",
+"v": "Created On"
+},
+{
+"n": "order.notes.download",
+"v": "Download attached file"
+},
+{
+"n": "order.notes.note",
+"v": "Note"
+},
+{
+"n": "order.order#",
+"v": "Order #"
+},
+{
+"n": "order.orderdate",
+"v": "Order Date"
+},
+{
+"n": "order.orderinformation",
+"v": "Order information"
+},
+{
+"n": "order.orderstatus",
+"v": "Order Status"
+},
+{
+"n": "order.ordertotal",
+"v": "Order Total"
+},
+{
+"n": "order.payment",
+"v": "Payment"
+},
+{
+"n": "order.payment.method",
+"v": "Payment Method"
+},
+{
+"n": "order.payment.status",
+"v": "Payment Status"
+},
+{
+"n": "order.paymentmethodadditionalfee",
+"v": "Payment method additional fee"
+},
+{
+"n": "order.phone",
+"v": "Phone"
+},
+{
+"n": "order.pickupaddress",
+"v": "Pickup point address"
+},
+{
+"n": "order.print",
+"v": "Print"
+},
+{
+"n": "order.product(s)",
+"v": "Product(s)"
+},
+{
+"n": "order.product(s).image",
+"v": "Image"
+},
+{
+"n": "order.product(s).name",
+"v": "Name"
+},
+{
+"n": "order.product(s).price",
+"v": "Price"
+},
+{
+"n": "order.product(s).quantity",
+"v": "Quantity"
+},
+{
+"n": "order.product(s).sku",
+"v": "SKU"
+},
+{
+"n": "order.product(s).total",
+"v": "Total"
+},
+{
+"n": "order.product(s).vendorname",
+"v": "Vendor name"
+},
+{
+"n": "order.rental.formatteddate",
+"v": "Start date: {0}. End date: {1}."
+},
+{
+"n": "order.reorder",
+"v": "Re-order"
+},
+{
+"n": "order.retrypayment",
+"v": "Retry payment"
+},
+{
+"n": "order.retrypayment.hint",
+"v": "This order is not yet paid for. To pay now, click the \"Retry payment\" button."
+},
+{
+"n": "order.returnitems",
+"v": "Return Item(s)"
+},
+{
+"n": "order.rewardpoints",
+"v": "{0} reward points"
+},
+{
+"n": "order.shipments",
+"v": "Shipments"
+},
+{
+"n": "order.shipments.deliverydate",
+"v": "Date delivered"
+},
+{
+"n": "order.shipments.deliverydate.notyet",
+"v": "Not yet"
+},
+{
+"n": "order.shipments.email",
+"v": "Email"
+},
+{
+"n": "order.shipments.fax",
+"v": "Fax"
+},
+{
+"n": "order.shipments.id",
+"v": "Shipment #"
+},
+{
+"n": "order.shipments.information",
+"v": "Shipment #{0}"
+},
+{
+"n": "order.shipments.order#",
+"v": "Order #"
+},
+{
+"n": "order.shipments.phone",
+"v": "Phone"
+},
+{
+"n": "order.shipments.pickupaddress",
+"v": "Pickup point address"
+},
+{
+"n": "order.shipments.product(s)",
+"v": "Shipped product(s)"
+},
+{
+"n": "order.shipments.product(s).name",
+"v": "Name"
+},
+{
+"n": "order.shipments.product(s).quantity",
+"v": "Qty shipped"
+},
+{
+"n": "order.shipments.product(s).sku",
+"v": "SKU"
+},
+{
+"n": "order.shipments.readyforpickupdate",
+"v": "Date ready for pickup"
+},
+{
+"n": "order.shipments.readyforpickupdate.notyet",
+"v": "Not yet"
+},
+{
+"n": "order.shipments.shippeddate",
+"v": "Date shipped"
+},
+{
+"n": "order.shipments.shippeddate.notyet",
+"v": "Not yet"
+},
+{
+"n": "order.shipments.shippingaddress",
+"v": "Shipping Address"
+},
+{
+"n": "order.shipments.shippingmethod",
+"v": "Shipping Method"
+},
+{
+"n": "order.shipments.trackingnumber",
+"v": "Tracking number"
+},
+{
+"n": "order.shipments.viewdetails",
+"v": "View details"
+},
+{
+"n": "order.shipmentstatusevents",
+"v": "Shipment status events"
+},
+{
+"n": "order.shipmentstatusevents.country",
+"v": "Country"
+},
+{
+"n": "order.shipmentstatusevents.date",
+"v": "Date"
+},
+{
+"n": "order.shipmentstatusevents.event",
+"v": "Event"
+},
+{
+"n": "order.shipmentstatusevents.location",
+"v": "Location"
+},
+{
+"n": "order.shipping",
+"v": "Shipping"
+},
+{
+"n": "order.shipping.desireddeliverydate",
+"v": "Desired delivery date"
+},
+{
+"n": "order.shipping.name",
+"v": "Shipping Method"
+},
+{
+"n": "order.shipping.status",
+"v": "Shipping Status"
+},
+{
+"n": "order.shippingaddress",
+"v": "Shipping Address"
+},
+{
+"n": "order.subtotal",
+"v": "Sub-Total"
+},
+{
+"n": "order.subtotaldiscount",
+"v": "Discount"
+},
+{
+"n": "order.tax",
+"v": "Tax"
+},
+{
+"n": "order.taxrateline",
+"v": "Tax {0}%"
+},
+{
+"n": "order.taxshipping.excltax",
+"v": "All prices are entered excluding tax. Excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "order.taxshipping.incltax",
+"v": "All prices are entered including tax. Excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "order.totaldiscount",
+"v": "Discount"
+},
+{
+"n": "order.vatnumber",
+"v": "VAT number"
+},
+{
+"n": "order.withdrawitems",
+"v": "Withdraw contract"
+},
+{
+"n": "pager.currentpage",
+"v": "Page {0} of {1} ({2} total)"
+},
+{
+"n": "pager.first",
+"v": "First"
+},
+{
+"n": "pager.firstpagetitle",
+"v": "First Page"
+},
+{
+"n": "pager.last",
+"v": "Last"
+},
+{
+"n": "pager.lastpagetitle",
+"v": "Last Page"
+},
+{
+"n": "pager.next",
+"v": "Next"
+},
+{
+"n": "pager.nextpagetitle",
+"v": "Next Page"
+},
+{
+"n": "pager.pagelinktitle",
+"v": "Page {0}"
+},
+{
+"n": "pager.previous",
+"v": "Previous"
+},
+{
+"n": "pager.previouspagetitle",
+"v": "Previous Page"
+},
+{
+"n": "pagetitle.account",
+"v": "Account"
+},
+{
+"n": "pagetitle.accountactivation",
+"v": "Account Activation"
+},
+{
+"n": "pagetitle.allproducttags",
+"v": "All product tags"
+},
+{
+"n": "pagetitle.backinstocksubscriptions",
+"v": "Back in stock subscriptions"
+},
+{
+"n": "pagetitle.blog",
+"v": "Blog"
+},
+{
+"n": "pagetitle.changephone",
+"v": "Change phone number"
+},
+{
+"n": "pagetitle.checkgiftcardbalance",
+"v": "Check gift card balance"
+},
+{
+"n": "pagetitle.checkout",
+"v": "Checkout"
+},
+{
+"n": "pagetitle.compareproducts",
+"v": "Compare Products"
+},
+{
+"n": "pagetitle.contactus",
+"v": "Contact Us"
+},
+{
+"n": "pagetitle.contactvendor",
+"v": "Contact Vendor - {0}"
+},
+{
+"n": "pagetitle.customerproductreviews",
+"v": "My product reviews"
+},
+{
+"n": "pagetitle.login",
+"v": "Login"
+},
+{
+"n": "pagetitle.loginotp",
+"v": "Phone number verification"
+},
+{
+"n": "pagetitle.manufacturers",
+"v": "Manufacturers"
+},
+{
+"n": "pagetitle.multifactorauthentication",
+"v": "Multi-factor authentication"
+},
+{
+"n": "pagetitle.multifactorverification",
+"v": "Multi-factor verification"
+},
+{
+"n": "pagetitle.newproducts",
+"v": "New Products"
+},
+{
+"n": "pagetitle.orderdetails",
+"v": "Order Details"
+},
+{
+"n": "pagetitle.pagenotfound",
+"v": "Page not found"
+},
+{
+"n": "pagetitle.passwordrecovery",
+"v": "Password Recovery"
+},
+{
+"n": "pagetitle.privatemessages",
+"v": "Private Messages"
+},
+{
+"n": "pagetitle.productemailafriend",
+"v": "Email A Friend"
+},
+{
+"n": "pagetitle.productreviews",
+"v": "Product Reviews"
+},
+{
+"n": "pagetitle.productsbytag",
+"v": "Products tagged with '{0}'"
+},
+{
+"n": "pagetitle.profile",
+"v": "Profile"
+},
+{
+"n": "pagetitle.recentlyviewedproducts",
+"v": "Recently Viewed Products"
+},
+{
+"n": "pagetitle.register",
+"v": "Register"
+},
+{
+"n": "pagetitle.registerotp",
+"v": "Phone number verification"
+},
+{
+"n": "pagetitle.returnitems",
+"v": "Return Item(s)"
+},
+{
+"n": "pagetitle.returnitems.withdrawal",
+"v": "Withdraw a contract"
+},
+{
+"n": "pagetitle.returnrequests.withdrawalform",
+"v": "Withdraw a contract"
+},
+{
+"n": "pagetitle.search",
+"v": "Search"
+},
+{
+"n": "pagetitle.sendpm",
+"v": "Post a private message"
+},
+{
+"n": "pagetitle.shipmentdetails",
+"v": "Shipment details"
+},
+{
+"n": "pagetitle.shoppingcart",
+"v": "Shopping Cart"
+},
+{
+"n": "pagetitle.sitemap",
+"v": "Sitemap"
+},
+{
+"n": "pagetitle.storeclosed",
+"v": "Store closed"
+},
+{
+"n": "pagetitle.vendorinfo",
+"v": "Vendor info"
+},
+{
+"n": "pagetitle.vendorreviews",
+"v": "Reviews of the vendor's products"
+},
+{
+"n": "pagetitle.vendors",
+"v": "Vendors"
+},
+{
+"n": "pagetitle.vendors.apply",
+"v": "Apply for vendor account"
+},
+{
+"n": "pagetitle.viewpm",
+"v": "View the private message"
+},
+{
+"n": "pagetitle.wishlist",
+"v": "Wishlist"
+},
+{
+"n": "pagetitle.wishlistemailafriend",
+"v": "Email wishlist to a friend"
+},
+{
+"n": "paymentmethod.notavailablemethodserror",
+"v": "Your order cannot be completed at this time as there is no payment methods available for it."
+},
+{
+"n": "paymentmethod.specifymethoderror",
+"v": "Please specify payment method."
+},
+{
+"n": "pdfinvoice.filename",
+"v": "order"
+},
+{
+"n": "plugin.airecommendation.googleai.branchid",
+"v": "Branch ID"
+},
+{
+"n": "plugin.airecommendation.googleai.branchid.hint",
+"v": "Enter the Google Cloud Branch ID."
+},
+{
+"n": "plugin.airecommendation.googleai.branchid.required",
+"v": "Branch ID is required."
+},
+{
+"n": "plugin.airecommendation.googleai.catalogid",
+"v": "Catalog ID"
+},
+{
+"n": "plugin.airecommendation.googleai.catalogid.hint",
+"v": "Enter the Google Cloud Catalog ID."
+},
+{
+"n": "plugin.airecommendation.googleai.catalogid.required",
+"v": "Catalog ID is required."
+},
+{
+"n": "plugin.airecommendation.googleai.catalogimportedsuccessfully",
+"v": "Catalog imported successfully (successfully imported {0} products, failed to import {1} products)"
+},
+{
+"n": "plugin.airecommendation.googleai.description",
+"v": "<p>Authorization for Google Cloud is primarily handled by <a href=\"https://docs.cloud.google.com/iam/docs/overview\" target=\"_blank\">Identity and Access Management (IAM)</a>. IAM offers granular control by principal and by resource.</p>\r\n<p>This plugin support <a href=\"https://docs.cloud.google.com/docs/authentication/application-default-credentials\" target=\"_blank\">Application Default Credentials (ADC)</a>. When you use ADC, your code can run in either a development or production environment without changing how your application authenticates to Google Cloud services and APIs.</p>\r\n<p>The most sutebal way to configure ADC for this integration is configire with credentials from a service account by using <a href=\"https://docs.cloud.google.com/docs/authentication#service-accounts\" target=\"_blank\">service account</a> impersonation or by using a service account key.</p>\r\n\r\n<h3>Step-by-step instructions</h3>\r\n\r\n<p><strong>Creating a service account and a key</strong></p>\r\n\r\n<ul>\r\n\t<li><strong>Open the Google Cloud CLI:</strong> go to the <a href=\"https://console.cloud.google.com/iam-admin/serviceaccounts\" target=\"_blank\">IAM & Admin > Service Accounts</a> section in Google Cloud.</li>\r\n\t<li><strong>Create an account:</strong> click Create Service Account, enter a name, and then click Create and Continue.</li>\r\n\t<li><strong>Assign a role:</strong> select the role required to work with the Retail API (for example, Retail Editor or Retail Viewer, depending on your tasks). Click Done.</li>\r\n\t<li><strong>Download the JSON key:</strong> find the created account in the list, go to the Keys tab, click Add Key > Create new key, and select the JSON format. The key file will be automatically downloaded to your computer.</li>\r\n</ul>\r\n\r\n<p><strong>Setting up the environment on your server</strong></p>\r\n<p>Transfer the downloaded JSON file to your server (for example, to the /etc/gcloud/ directory). Then configure the environment variable so that the plugin can locate this file.</p>\r\n<p>For Linux (in the terminal or in the .bashrc startup script): export GOOGLE_APPLICATION_CREDENTIALS=\"/etc/gcloud/your-service-account-key.json\"</p>\r\n<p>For Windows (in PowerShell): [System.Environment]::SetEnvironmentVariable('GOOGLE_APPLICATION_CREDENTIALS', 'C:\\gcloud\\your-service-account-key.json', 'Machine')</p>\r\n<p>Via Docker (if the application is containerized): Pass the variable and mount the key file via a volume: docker run -e GOOGLE_APPLICATION_CREDENTIALS=/app/key.json -v /etc/gcloud/your-service-account-key.json:/app/key.json my-retail-app</p><p><strong>Warning!</strong> To work this plugin properly you need to install and configure the \"Google Analytics\" plugin from nopCommerce team.</p>"
+},
+{
+"n": "plugin.airecommendation.googleai.enabled",
+"v": "Enabled"
+},
+{
+"n": "plugin.airecommendation.googleai.enabled.hint",
+"v": "Check the box to enable the Google AI powered recommendation plugin."
+},
+{
+"n": "plugin.airecommendation.googleai.enableforregisteredusersonly",
+"v": "Allowed for registered users only"
+},
+{
+"n": "plugin.airecommendation.googleai.enableforregisteredusersonly.hint",
+"v": "Check the box to allow searching by Google AI only for registered users."
+},
+{
+"n": "plugin.airecommendation.googleai.locationid",
+"v": "Location ID"
+},
+{
+"n": "plugin.airecommendation.googleai.locationid.hint",
+"v": "Enter the Google Cloud Location ID."
+},
+{
+"n": "plugin.airecommendation.googleai.locationid.required",
+"v": "Location ID is required."
+},
+{
+"n": "plugin.airecommendation.googleai.logrequests",
+"v": "Log Requests"
+},
+{
+"n": "plugin.airecommendation.googleai.logrequests.hint",
+"v": "Check the box to log requests sent to Google AI."
+},
+{
+"n": "plugin.airecommendation.googleai.projectid",
+"v": "Project ID"
+},
+{
+"n": "plugin.airecommendation.googleai.projectid.hint",
+"v": "Enter the Google Cloud Project ID."
+},
+{
+"n": "plugin.airecommendation.googleai.projectid.required",
+"v": "Project ID is required."
+},
+{
+"n": "plugin.airecommendation.googleai.searchallowed",
+"v": "Search Allowed"
+},
+{
+"n": "plugin.airecommendation.googleai.searchallowed.hint",
+"v": "Check the box to allow searching by Google AI"
+},
+{
+"n": "plugin.airecommendation.googleai.syncallowed",
+"v": "Sync Allowed"
+},
+{
+"n": "plugin.airecommendation.googleai.syncallowed.hint",
+"v": "Check the box to allow synchronization of product data with Google AI. You may no need this function if you use another method (for example a bigquery)."
+},
+{
+"n": "plugin.airecommendation.googleai.synccatalog",
+"v": "Sync catalog now"
+},
+{
+"n": "plugin.airecommendation.googleai.title",
+"v": "Google AI powered recommendation"
+},
+{
+"n": "productattributes.quantity",
+"v": " - quantity {0}"
+},
+{
+"n": "products.alsopurchased",
+"v": "Customers who bought this item also bought"
+},
+{
+"n": "products.availability",
+"v": "Availability"
+},
+{
+"n": "products.availability.availabilityrange",
+"v": "Available in {0}"
+},
+{
+"n": "products.availability.backordering",
+"v": "Out of Stock - on backorder and will be dispatched once in stock."
+},
+{
+"n": "products.availability.backorderingwithdate",
+"v": "Out of stock - on backorder and will be dispatched once in stock ({0})."
+},
+{
+"n": "products.availability.instock",
+"v": "In stock"
+},
+{
+"n": "products.availability.instockwithquantity",
+"v": "{0} in stock"
+},
+{
+"n": "products.availability.lowstock",
+"v": "Low stock"
+},
+{
+"n": "products.availability.lowstockwithquantity",
+"v": "{0} low stock"
+},
+{
+"n": "products.availability.outofstock",
+"v": "Out of stock"
+},
+{
+"n": "products.availability.selectrequiredattributes",
+"v": "Please select required attribute(s)"
+},
+{
+"n": "products.baseprice",
+"v": "equates to {0} per {1} {2}"
+},
+{
+"n": "products.breadcrumb.top",
+"v": "Home"
+},
+{
+"n": "products.callforprice",
+"v": "Call for pricing"
+},
+{
+"n": "products.compare",
+"v": "Compare products"
+},
+{
+"n": "products.compare.addtocomparelist",
+"v": "Add to compare list"
+},
+{
+"n": "products.compare.clear",
+"v": "Clear list"
+},
+{
+"n": "products.compare.fulldescription",
+"v": "Full description"
+},
+{
+"n": "products.compare.list",
+"v": "Compare products list"
+},
+{
+"n": "products.compare.name",
+"v": "Name"
+},
+{
+"n": "products.compare.noitems",
+"v": "You have no items to compare."
+},
+{
+"n": "products.compare.price",
+"v": "Price"
+},
+{
+"n": "products.compare.shortdescription",
+"v": "Short description"
+},
+{
+"n": "products.compare.title",
+"v": "Compare products"
+},
+{
+"n": "products.compatiblewith",
+"v": "Compatible with"
+},
+{
+"n": "products.compatiblewith.items",
+"v": "{0} items are compatible with this product"
+},
+{
+"n": "products.deliverydate",
+"v": "Delivery date"
+},
+{
+"n": "products.details",
+"v": "Details"
+},
+{
+"n": "products.discontinued",
+"v": "Sorry - this product is no longer available"
+},
+{
+"n": "products.downloadsample",
+"v": "Download sample"
+},
+{
+"n": "products.emailafriend",
+"v": "Email a friend"
+},
+{
+"n": "products.emailafriend.button",
+"v": "Send email"
+},
+{
+"n": "products.emailafriend.friendemail",
+"v": "Friend's email"
+},
+{
+"n": "products.emailafriend.friendemail.hint",
+"v": "Enter friend's email."
+},
+{
+"n": "products.emailafriend.friendemail.required",
+"v": "Enter friend's email"
+},
+{
+"n": "products.emailafriend.onlyregisteredusers",
+"v": "Only registered customers can use email a friend feature"
+},
+{
+"n": "products.emailafriend.personalmessage",
+"v": "Personal message"
+},
+{
+"n": "products.emailafriend.personalmessage.hint",
+"v": "Enter personal message (optional)."
+},
+{
+"n": "products.emailafriend.successfullysent",
+"v": "Your message has been sent."
+},
+{
+"n": "products.emailafriend.title",
+"v": "Email a friend"
+},
+{
+"n": "products.emailafriend.youremailaddress",
+"v": "Your email address"
+},
+{
+"n": "products.emailafriend.youremailaddress.hint",
+"v": "Enter your email address."
+},
+{
+"n": "products.emailafriend.youremailaddress.required",
+"v": "Enter your email"
+},
+{
+"n": "products.enterproductprice",
+"v": "Please enter your price"
+},
+{
+"n": "products.enterproductprice.range",
+"v": "The price must be from {0} to {1}"
+},
+{
+"n": "products.estimateshipping.estimateddeliveryprefix",
+"v": "Estimated Delivery on"
+},
+{
+"n": "products.estimateshipping.noselectedshippingoption",
+"v": "Please select the address you want to ship to"
+},
+{
+"n": "products.estimateshipping.pricetitle",
+"v": "Shipping:"
+},
+{
+"n": "products.estimateshipping.toaddress",
+"v": "to"
+},
+{
+"n": "products.estimateshipping.viaprovider",
+"v": "via"
+},
+{
+"n": "products.excltaxsuffix",
+"v": "{0} excl tax"
+},
+{
+"n": "products.featuredproducts",
+"v": "Featured products"
+},
+{
+"n": "products.freeshipping",
+"v": "Free shipping"
+},
+{
+"n": "products.giftcard.message",
+"v": "Message"
+},
+{
+"n": "products.giftcard.recipientemail",
+"v": "Recipient's Email"
+},
+{
+"n": "products.giftcard.recipientname",
+"v": "Recipient's Name"
+},
+{
+"n": "products.giftcard.senderemail",
+"v": "Your Email"
+},
+{
+"n": "products.giftcard.sendername",
+"v": "Your Name"
+},
+{
+"n": "products.gtin",
+"v": "GTIN"
+},
+{
+"n": "products.incltaxsuffix",
+"v": "{0} incl tax"
+},
+{
+"n": "products.manufacturer",
+"v": "Manufacturer"
+},
+{
+"n": "products.manufacturerpartnumber",
+"v": "Manufacturer part number"
+},
+{
+"n": "products.manufacturers",
+"v": "Manufacturers"
+},
+{
+"n": "products.manufacturers.electronicaddress",
+"v": "Manufacturer electronic address: {0}"
+},
+{
+"n": "products.manufacturers.physicaladdress",
+"v": "Manufacturer physical address: {0}"
+},
+{
+"n": "products.manufacturers.responsibleperson",
+"v": "Responsible person name: {0}"
+},
+{
+"n": "products.manufacturers.responsiblepersonelectronicaddress",
+"v": "Responsible person electronic address: {0}"
+},
+{
+"n": "products.manufacturers.responsiblepersonphysicaladdress",
+"v": "Responsible person physical address: {0}"
+},
+{
+"n": "products.minimumquantitynotification",
+"v": "This product has a minimum quantity of {0}"
+},
+{
+"n": "products.newproducts",
+"v": "New products"
+},
+{
+"n": "products.newproducts.rss",
+"v": "RSS"
+},
+{
+"n": "products.newproducts.rss.hint",
+"v": "Click here to be informed automatically when we add new items to our site."
+},
+{
+"n": "products.noassociatedproducts",
+"v": "This product is sold out"
+},
+{
+"n": "products.price",
+"v": "Price"
+},
+{
+"n": "products.price.oldprice",
+"v": "Old price"
+},
+{
+"n": "products.price.rental.days",
+"v": "{0} per {1} day(s)"
+},
+{
+"n": "products.price.rental.months",
+"v": "{0} per {1} month(s)"
+},
+{
+"n": "products.price.rental.weeks",
+"v": "{0} per {1} week(s)"
+},
+{
+"n": "products.price.rental.years",
+"v": "{0} per {1} year(s)"
+},
+{
+"n": "products.price.rentalprice",
+"v": "Rental price"
+},
+{
+"n": "products.price.taxshipping.excltax",
+"v": "excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "products.price.taxshipping.incltax",
+"v": "excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "products.price.withdiscount",
+"v": "Your price"
+},
+{
+"n": "products.pricerangefrom",
+"v": "From {0}"
+},
+{
+"n": "products.productattributes.dropdownlist.defaultitem",
+"v": "Please select"
+},
+{
+"n": "products.productattributes.notavailable",
+"v": "Not available"
+},
+{
+"n": "products.productattributes.priceadjustment",
+"v": "{0} [{1}{2}]"
+},
+{
+"n": "products.productattributes.priceadjustment.peritem",
+"v": " per item"
+},
+{
+"n": "products.productattributes.priceadjustment.quantity",
+"v": "Enter quantity:"
+},
+{
+"n": "products.producthasbeenaddedtocomparelist",
+"v": "The product has been added to your product comparison"
+},
+{
+"n": "products.producthasbeenaddedtocomparelist.link",
+"v": "The product has been added to your <a href=\"{0}\">product comparison</a>"
+},
+{
+"n": "products.producthasbeenaddedtothecart",
+"v": "The product has been added to your shopping cart"
+},
+{
+"n": "products.producthasbeenaddedtothecart.link",
+"v": "The product has been added to your <a href=\"{0}\">shopping cart</a>"
+},
+{
+"n": "products.producthasbeenaddedtothecustomwishlist.link",
+"v": "The product has been added to your <a href=\"{0}\">{1}</a>"
+},
+{
+"n": "products.producthasbeenaddedtothewishlist",
+"v": "The product has been added to your wishlist"
+},
+{
+"n": "products.producthasbeenaddedtothewishlist.link",
+"v": "The product has been added to your <a href=\"{0}\">wishlist</a>"
+},
+{
+"n": "products.producthasbeenaddedtothewishlistandmoved.link",
+"v": "The product has been added to your <a href=\"{0}\">wishlist</a>. Want to move it to a <a href=\"#\" onclick=\"{1}\">custom wishlist</a>?"
+},
+{
+"n": "products.producthasbeenupdatedinthewishlist.link",
+"v": "The product has been updated in your <a href=\"{0}\">wishlist</a>"
+},
+{
+"n": "products.qty",
+"v": "Qty"
+},
+{
+"n": "products.qty.arialabel",
+"v": "Enter a quantity"
+},
+{
+"n": "products.quantityshouldbepositive",
+"v": "Quantity should be positive"
+},
+{
+"n": "products.recentlyviewedproducts",
+"v": "Recently viewed products"
+},
+{
+"n": "products.relatedproducts",
+"v": "Related products"
+},
+{
+"n": "products.rentalenddate",
+"v": "End date"
+},
+{
+"n": "products.rentalstartdate",
+"v": "Start date"
+},
+{
+"n": "products.sku",
+"v": "SKU"
+},
+{
+"n": "products.specs",
+"v": "Products specifications"
+},
+{
+"n": "products.specs.attributename",
+"v": "Attribute name"
+},
+{
+"n": "products.specs.attributevalue",
+"v": "Attribute value"
+},
+{
+"n": "products.tags",
+"v": "Product tags"
+},
+{
+"n": "products.tags.all",
+"v": "All product tags"
+},
+{
+"n": "products.tags.count",
+"v": "({0})"
+},
+{
+"n": "products.tags.popular",
+"v": "Popular tags"
+},
+{
+"n": "products.tags.popular.viewall",
+"v": "View all"
+},
+{
+"n": "products.tags.productstaggedwith",
+"v": "Products tagged with '{0}'"
+},
+{
+"n": "products.tierprices",
+"v": "PRICE BREAKS - The more you buy, the more you save"
+},
+{
+"n": "products.tierprices.price",
+"v": "Price"
+},
+{
+"n": "products.tierprices.quantity",
+"v": "Quantity"
+},
+{
+"n": "products.vendor",
+"v": "Vendor"
+},
+{
+"n": "products.wishlist.addtowishlist",
+"v": "Add to wishlist"
+},
+{
+"n": "products.wishlist.addtowishlist.update",
+"v": "Update"
+},
+{
+"n": "profile.country",
+"v": "Country"
+},
+{
+"n": "profile.dateofbirth",
+"v": "Date Of Birth"
+},
+{
+"n": "profile.joindate",
+"v": "Join Date"
+},
+{
+"n": "profile.postedon",
+"v": "Posted"
+},
+{
+"n": "profile.profileof",
+"v": "Profile: {0}"
+},
+{
+"n": "profile.statistics",
+"v": "Statistics"
+},
+{
+"n": "profile.topic",
+"v": "Topic"
+},
+{
+"n": "profile.totalposts",
+"v": "Total Posts"
+},
+{
+"n": "returnrequests.comments",
+"v": "Comments"
+},
+{
+"n": "returnrequests.noitemssubmitted",
+"v": "Your return request has not been submitted because you haven't chosen any items."
+},
+{
+"n": "returnrequests.products.name",
+"v": "Product"
+},
+{
+"n": "returnrequests.products.price",
+"v": "Unit price"
+},
+{
+"n": "returnrequests.products.quantity",
+"v": "Qty. to return"
+},
+{
+"n": "returnrequests.returnaction",
+"v": "Return action"
+},
+{
+"n": "returnrequests.returnreason",
+"v": "Return reason"
+},
+{
+"n": "returnrequests.selectproduct(s)",
+"v": "Which items do you want to return?"
+},
+{
+"n": "returnrequests.submit",
+"v": "Submit return request"
+},
+{
+"n": "returnrequests.submitted",
+"v": "Your return request has been submitted successfully."
+},
+{
+"n": "returnrequests.title",
+"v": "Return item(s) from <a href=\"{0}\">order #{1}</a>"
+},
+{
+"n": "returnrequests.uploadedfile",
+"v": "Upload (any additional document, scan, etc)"
+},
+{
+"n": "returnrequests.whyreturning",
+"v": "Why are you returning these items?"
+},
+{
+"n": "returnrequests.withdrawal.fields.emailaddress",
+"v": "Email address"
+},
+{
+"n": "returnrequests.withdrawal.fields.ordernumber",
+"v": "Order number"
+},
+{
+"n": "returnrequests.withdrawal.submit",
+"v": "Submit withdrawal request"
+},
+{
+"n": "returnrequests.withdrawal.submitted",
+"v": "Your withdrawal has been submitted successfully."
+},
+{
+"n": "returnrequests.withdrawal.title",
+"v": "Withdraw contract for <a href=\"{0}\">order #{1}</a>"
+},
+{
+"n": "returnrequests.withdrawalform",
+"v": "Find your order"
+},
+{
+"n": "returnrequests.withdrawalform.confirmationtext",
+"v": "If your details are correct, we've sent you a link to continue."
+},
+{
+"n": "returnrequests.withdrawalform.emailaddress.required",
+"v": "The Email address is required"
+},
+{
+"n": "returnrequests.withdrawalform.ordernumber.required",
+"v": "The Order number is required"
+},
+{
+"n": "returnrequests.withdrawalform.submit",
+"v": "Continue"
+},
+{
+"n": "reviews",
+"v": "Reviews"
+},
+{
+"n": "reviews.alreadyaddedproductreviews",
+"v": "Product review is already added for this product"
+},
+{
+"n": "reviews.date",
+"v": "Date"
+},
+{
+"n": "reviews.existingreviews",
+"v": "Existing reviews"
+},
+{
+"n": "reviews.fields.rating",
+"v": "Rating"
+},
+{
+"n": "reviews.fields.rating.bad",
+"v": "Bad"
+},
+{
+"n": "reviews.fields.rating.excellent",
+"v": "Excellent"
+},
+{
+"n": "reviews.fields.rating.good",
+"v": "Good"
+},
+{
+"n": "reviews.fields.rating.notbadnotexcellent",
+"v": "Not bad but also not excellent"
+},
+{
+"n": "reviews.fields.rating.notgood",
+"v": "Not good"
+},
+{
+"n": "reviews.fields.reviewtext",
+"v": "Review text"
+},
+{
+"n": "reviews.fields.reviewtext.required",
+"v": "Review text is required."
+},
+{
+"n": "reviews.fields.title",
+"v": "Review title"
+},
+{
+"n": "reviews.fields.title.maxlengthvalidation",
+"v": "Max length of product review title is {0} chars"
+},
+{
+"n": "reviews.fields.title.required",
+"v": "Review title is required."
+},
+{
+"n": "reviews.from",
+"v": "From"
+},
+{
+"n": "reviews.helpfulness.onlyregistered",
+"v": "Only registered customers can set review helpfulness"
+},
+{
+"n": "reviews.helpfulness.successfullyvoted",
+"v": "Successfully voted"
+},
+{
+"n": "reviews.helpfulness.washelpful?",
+"v": "Was this review helpful?"
+},
+{
+"n": "reviews.helpfulness.yourownreview",
+"v": "You cannot vote for your own review"
+},
+{
+"n": "reviews.onlyregistereduserscanwritereviews",
+"v": "Only registered users can write reviews"
+},
+{
+"n": "reviews.overview.addnew",
+"v": "Add your review"
+},
+{
+"n": "reviews.overview.first",
+"v": "Be the first to review this product"
+},
+{
+"n": "reviews.overview.reviews",
+"v": "review(s)"
+},
+{
+"n": "reviews.productreviewpossibleonlyafterpurchasing",
+"v": "Product can be reviewed only after purchasing it"
+},
+{
+"n": "reviews.reply",
+"v": "A manager responded to this review"
+},
+{
+"n": "reviews.seeafterapproving",
+"v": "You will see the product review after approving by a store administrator."
+},
+{
+"n": "reviews.submitbutton",
+"v": "Submit review"
+},
+{
+"n": "reviews.successfullyadded",
+"v": "Product review is successfully added."
+},
+{
+"n": "reviews.totalreviews",
+"v": "{0} review(s)"
+},
+{
+"n": "reviews.write",
+"v": "Write your own review"
+},
+{
+"n": "scheduletasks.error",
+"v": "The \"{0}\" scheduled task failed with the \"{1}\" error (Task type: \"{2}\". Store name: \"{3}\". Task run address: \"{4}\")."
+},
+{
+"n": "scheduletasks.timeouterror",
+"v": "A scheduled task canceled. Timeout expired."
+},
+{
+"n": "search",
+"v": "Search"
+},
+{
+"n": "search.advancedsearch",
+"v": "Advanced search"
+},
+{
+"n": "search.button",
+"v": "Search"
+},
+{
+"n": "search.category",
+"v": "Category"
+},
+{
+"n": "search.entersearchterms",
+"v": "Please enter some search keyword"
+},
+{
+"n": "search.filterlevelvalues",
+"v": "Search by Year Make Model"
+},
+{
+"n": "search.includesubcategories",
+"v": "Automatically search sub categories"
+},
+{
+"n": "search.manufacturer",
+"v": "Manufacturer"
+},
+{
+"n": "search.searchbox.allcategories",
+"v": "All categories"
+},
+{
+"n": "search.searchbox.searchpagelink",
+"v": "View all results..."
+},
+{
+"n": "search.searchbox.text.label",
+"v": "Search store"
+},
+{
+"n": "search.searchbox.tooltip",
+"v": "Search store"
+},
+{
+"n": "search.searchindescriptions",
+"v": "Search In product descriptions"
+},
+{
+"n": "search.searchintags",
+"v": "Search in product tags"
+},
+{
+"n": "search.searchterm",
+"v": "Search keyword"
+},
+{
+"n": "search.searchtermminimumlengthisncharacters",
+"v": "Search term minimum length is {0} characters"
+},
+{
+"n": "search.vendor",
+"v": "Vendor"
+},
+{
+"n": "security.permission.catalog.categoriescreateeditdelete",
+"v": "Admin area. Categories. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.categoriesimportexport",
+"v": "Admin area. Categories. Import and export"
+},
+{
+"n": "security.permission.catalog.categoriesview",
+"v": "Admin area. Categories. View"
+},
+{
+"n": "security.permission.catalog.checkoutattributescreateeditdelete",
+"v": "Admin area. Checkout attributes. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.checkoutattributesview",
+"v": "Admin area. Checkout attributes. View"
+},
+{
+"n": "security.permission.catalog.filterlevelvaluecreateeditdelete",
+"v": "Admin area. Filter level values. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.filterlevelvalueimportexport",
+"v": "Admin area. Filter level values. Import and export"
+},
+{
+"n": "security.permission.catalog.filterlevelvalueview",
+"v": "Admin area. Filter level values. View"
+},
+{
+"n": "security.permission.catalog.manufacturercreateeditdelete",
+"v": "Admin area. Manufacturer. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.manufacturerimportexport",
+"v": "Admin area. Manufacturer. Import and export"
+},
+{
+"n": "security.permission.catalog.manufacturerview",
+"v": "Admin area. Manufacturer. View"
+},
+{
+"n": "security.permission.catalog.pricelistscreateeditdelete",
+"v": "Admin area. Price lists. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.pricelistsimportexport",
+"v": "Admin area. Price lists. Import and export"
+},
+{
+"n": "security.permission.catalog.pricelistsview",
+"v": "Admin area. Price lists. View"
+},
+{
+"n": "security.permission.catalog.productattributescreateeditdelete",
+"v": "Admin area. Product attributes. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.productattributesview",
+"v": "Admin area. Product attributes. View"
+},
+{
+"n": "security.permission.catalog.productreviewscreateeditdelete",
+"v": "Admin area. Product reviews. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.productreviewsview",
+"v": "Admin area. Product reviews. View"
+},
+{
+"n": "security.permission.catalog.productscreateeditdelete",
+"v": "Admin area. Products. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.productsimportexport",
+"v": "Admin area. Products. Import and export"
+},
+{
+"n": "security.permission.catalog.productsview",
+"v": "Admin area. Products. View"
+},
+{
+"n": "security.permission.catalog.producttagscreateeditdelete",
+"v": "Admin area. Product tags. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.producttagsview",
+"v": "Admin area. Product tags. View"
+},
+{
+"n": "security.permission.catalog.specificationattributescreateeditdelete",
+"v": "Admin area. Specification attributes. Create, edit, delete"
+},
+{
+"n": "security.permission.catalog.specificationattributesview",
+"v": "Admin area. Specification attributes. View"
+},
+{
+"n": "security.permission.configuration.manageacl",
+"v": "Admin area. ACL. Manage"
+},
+{
+"n": "security.permission.configuration.managecountries",
+"v": "Admin area. Countries. Manage"
+},
+{
+"n": "security.permission.configuration.managecurrencies",
+"v": "Admin area. Currencies. Manage"
+},
+{
+"n": "security.permission.configuration.manageemailaccounts",
+"v": "Admin area. Email Accounts. Manage"
+},
+{
+"n": "security.permission.configuration.manageexternalauthenticationmethods",
+"v": "Admin area. External Authentication Methods. Manage"
+},
+{
+"n": "security.permission.configuration.managelanguages",
+"v": "Admin area. Languages. Manage"
+},
+{
+"n": "security.permission.configuration.managemultifactorauthenticationmethods",
+"v": "Admin area. Multi-factor Authentication Methods. Manage"
+},
+{
+"n": "security.permission.configuration.managepaymentmethods",
+"v": "Admin area. Payment Methods. Manage"
+},
+{
+"n": "security.permission.configuration.manageplugins",
+"v": "Admin area. Plugins. Manage"
+},
+{
+"n": "security.permission.configuration.managesettings",
+"v": "Admin area. Settings. Manage"
+},
+{
+"n": "security.permission.configuration.manageshippingsettings",
+"v": "Admin area. Shipping Settings. Manage"
+},
+{
+"n": "security.permission.configuration.managesmssettings",
+"v": "Admin area. SMS Settings. Manage"
+},
+{
+"n": "security.permission.configuration.managestores",
+"v": "Admin area. Stores. Manage"
+},
+{
+"n": "security.permission.configuration.managetaxsettings",
+"v": "Admin area. Tax Settings. Manage"
+},
+{
+"n": "security.permission.configuration.managewidgets",
+"v": "Admin area. Widgets. Manage"
+},
+{
+"n": "security.permission.contentmanagement.blogcommentscreateeditdelete",
+"v": "Admin area. Blog comments. Create, edit, delete"
+},
+{
+"n": "security.permission.contentmanagement.blogcommentsview",
+"v": "Admin area. Blog comments. View"
+},
+{
+"n": "security.permission.contentmanagement.blogcreateeditdelete",
+"v": "Admin area. Blog. Create, edit, delete"
+},
+{
+"n": "security.permission.contentmanagement.blogview",
+"v": "Admin area. Blog. View"
+},
+{
+"n": "security.permission.contentmanagement.menuscreateeditdelete",
+"v": "Admin area. Menus. Create, edit, delete"
+},
+{
+"n": "security.permission.contentmanagement.menusview",
+"v": "Admin area. Menus. View"
+},
+{
+"n": "security.permission.contentmanagement.messagetemplatescreateeditdelete",
+"v": "Admin area. Message Templates. Create, edit, delete"
+},
+{
+"n": "security.permission.contentmanagement.messagetemplatesview",
+"v": "Admin area. Message Templates. View"
+},
+{
+"n": "security.permission.contentmanagement.topicscreateeditdelete",
+"v": "Admin area. Topics. Create, edit, delete"
+},
+{
+"n": "security.permission.contentmanagement.topicsview",
+"v": "Admin area. Topics. View"
+},
+{
+"n": "security.permission.customers.activitylogdelete",
+"v": "Admin area. Activity Log. Delete"
+},
+{
+"n": "security.permission.customers.activitylogmanagetypes",
+"v": "Admin area. Activity Log. Manage types"
+},
+{
+"n": "security.permission.customers.activitylogview",
+"v": "Admin area. Activity Log. View"
+},
+{
+"n": "security.permission.customers.customerrolescreateeditdelete",
+"v": "Admin area. Customer roles. Create, edit, delete"
+},
+{
+"n": "security.permission.customers.customerrolesview",
+"v": "Admin area. Customer roles. View"
+},
+{
+"n": "security.permission.customers.customerscreateeditdelete",
+"v": "Admin area. Customers. Create, edit, delete"
+},
+{
+"n": "security.permission.customers.customersimpersonation",
+"v": "Admin area. Customers. Allow impersonation"
+},
+{
+"n": "security.permission.customers.customersimportexport",
+"v": "Admin area. Customers. Import and export"
+},
+{
+"n": "security.permission.customers.customersview",
+"v": "Admin area. Customers. View"
+},
+{
+"n": "security.permission.customers.gdprmanage",
+"v": "Admin area. GDPR. Manage"
+},
+{
+"n": "security.permission.customers.vendorscreateeditdelete",
+"v": "Admin area. Vendors. Create, edit, delete"
+},
+{
+"n": "security.permission.customers.vendorsview",
+"v": "Admin area. Vendors. View"
+},
+{
+"n": "security.permission.forums.manage",
+"v": "Admin area. Forums. Create, edit, delete"
+},
+{
+"n": "security.permission.forums.view",
+"v": "Admin area. Forums. View"
+},
+{
+"n": "security.permission.misc.rfq.accessrfq.admin.accessrfq",
+"v": "Admin area. Access to the customer's Request and Price Offer functionality"
+},
+{
+"n": "security.permission.misc.rfq.accessrfq.publicstore.accessrfq",
+"v": "Public store. Access to the customer's Request and Price Offer functionality"
+},
+{
+"n": "security.permission.news.commentsmanage",
+"v": "Admin area. News comments. Create, edit, delete"
+},
+{
+"n": "security.permission.news.commentsview",
+"v": "Admin area. News comments. View"
+},
+{
+"n": "security.permission.news.manage",
+"v": "Admin area. News. Create, edit, delete"
+},
+{
+"n": "security.permission.news.view",
+"v": "Admin area. News. View"
+},
+{
+"n": "security.permission.orders.currentcartsmanage",
+"v": "Admin area. Current Carts. Manage"
+},
+{
+"n": "security.permission.orders.giftcardscreateeditdelete",
+"v": "Admin area. Gift cards. Create, edit, delete"
+},
+{
+"n": "security.permission.orders.giftcardsview",
+"v": "Admin area. Gift cards. View"
+},
+{
+"n": "security.permission.orders.orderscreateeditdelete",
+"v": "Admin area. Orders. Create, edit, delete"
+},
+{
+"n": "security.permission.orders.ordersimportexport",
+"v": "Admin area. Orders. Import and export"
+},
+{
+"n": "security.permission.orders.ordersview",
+"v": "Admin area. Orders. View"
+},
+{
+"n": "security.permission.orders.recurringpaymentscreateeditdelete",
+"v": "Admin area. Recurring payments. Create, edit, delete"
+},
+{
+"n": "security.permission.orders.recurringpaymentsview",
+"v": "Admin area. Recurring payments. View"
+},
+{
+"n": "security.permission.orders.returnrequestscreateeditdelete",
+"v": "Admin area. Return requests. Create, edit, delete"
+},
+{
+"n": "security.permission.orders.returnrequestsview",
+"v": "Admin area. Return requests. View"
+},
+{
+"n": "security.permission.orders.shipmentscreateeditdelete",
+"v": "Admin area. Shipments. Create, edit, delete"
+},
+{
+"n": "security.permission.orders.shipmentsview",
+"v": "Admin area. Shipments. View"
+},
+{
+"n": "security.permission.polls.manage",
+"v": "Admin area. Polls. Create, edit, delete"
+},
+{
+"n": "security.permission.polls.view",
+"v": "Admin area. Polls. View"
+},
+{
+"n": "security.permission.promotions.affiliatescreateeditdelete",
+"v": "Admin area. Affiliates. Create, edit, delete"
+},
+{
+"n": "security.permission.promotions.affiliatesview",
+"v": "Admin area. Affiliates. View"
+},
+{
+"n": "security.permission.promotions.campaignscreateedit",
+"v": "Admin area. Campaigns. Create and Edit"
+},
+{
+"n": "security.permission.promotions.campaignsdelete",
+"v": "Admin area. Campaigns. Delete"
+},
+{
+"n": "security.permission.promotions.campaignssendemails",
+"v": "Admin area. Campaigns. Send emails"
+},
+{
+"n": "security.permission.promotions.campaignsview",
+"v": "Admin area. Campaigns. View"
+},
+{
+"n": "security.permission.promotions.discountscreateeditdelete",
+"v": "Admin area. Discounts. Create, edit, delete"
+},
+{
+"n": "security.permission.promotions.discountsview",
+"v": "Admin area. Discounts. View"
+},
+{
+"n": "security.permission.promotions.managereminders",
+"v": "Admin area. Reminders. Manage"
+},
+{
+"n": "security.permission.promotions.subscriberscreateeditdelete",
+"v": "Admin area. Newsletter Subscribers. Create, edit, delete"
+},
+{
+"n": "security.permission.promotions.subscribersimportexport",
+"v": "Admin area. Newsletter Subscribers. Import and export"
+},
+{
+"n": "security.permission.promotions.subscribersview",
+"v": "Admin area. Newsletter Subscribers. View"
+},
+{
+"n": "security.permission.promotions.subscriptiontypecreateeditdelete",
+"v": "Admin area. Newsletter Subscription type. Create, edit, delete"
+},
+{
+"n": "security.permission.promotions.subscriptiontypeview",
+"v": "Admin area. Newsletter Subscription type. View"
+},
+{
+"n": "security.permission.publicstore.accessclosedstore",
+"v": "Public store. Access a closed store"
+},
+{
+"n": "security.permission.publicstore.displayprices",
+"v": "Public store. Display Prices"
+},
+{
+"n": "security.permission.publicstore.enableshoppingcart",
+"v": "Public store. Enable shopping cart"
+},
+{
+"n": "security.permission.publicstore.enablewishlist",
+"v": "Public store. Enable wishlist"
+},
+{
+"n": "security.permission.publicstore.publicstoreallownavigation",
+"v": "Public store. Allow navigation"
+},
+{
+"n": "security.permission.reports.bestsellers",
+"v": "Admin area. Reports. Bestsellers"
+},
+{
+"n": "security.permission.reports.countrysales",
+"v": "Admin area. Reports. Country sales"
+},
+{
+"n": "security.permission.reports.customersbynumberoforders",
+"v": "Admin area. Reports. Customers by number of orders"
+},
+{
+"n": "security.permission.reports.customersbyordertotal",
+"v": "Admin area. Reports. Customers by order total"
+},
+{
+"n": "security.permission.reports.lowstock",
+"v": "Admin area. Reports. Low stock"
+},
+{
+"n": "security.permission.reports.productsneverpurchased",
+"v": "Admin area. Reports. Products never purchased"
+},
+{
+"n": "security.permission.reports.registeredcustomers",
+"v": "Admin area. Reports. Registered customers"
+},
+{
+"n": "security.permission.reports.salessummary",
+"v": "Admin area. Reports. Sales summary"
+},
+{
+"n": "security.permission.security.accessadminpanel",
+"v": "Access admin area"
+},
+{
+"n": "security.permission.security.enablemultifactorauthentication",
+"v": "Security. Enable Multi-factor authentication"
+},
+{
+"n": "security.permission.system.htmleditor.managepictures",
+"v": "Admin area. HTML Editor. Manage pictures"
+},
+{
+"n": "security.permission.system.manageappsettings",
+"v": "Admin area. App Settings. Manage"
+},
+{
+"n": "security.permission.system.managemaintenance",
+"v": "Admin area. Maintenance. Manage"
+},
+{
+"n": "security.permission.system.managemessagequeue",
+"v": "Admin area. Message Queue. Manage"
+},
+{
+"n": "security.permission.system.managescheduletasks",
+"v": "Admin area. Schedule Tasks. Manage"
+},
+{
+"n": "security.permission.system.managesystemlog",
+"v": "Admin area. System Log. Manage"
+},
+{
+"n": "sendpmtovendor",
+"v": "Send private message"
+},
+{
+"n": "shipping.estimateshipping.city.required",
+"v": "City is required"
+},
+{
+"n": "shipping.estimateshipping.country.required",
+"v": "Country is required"
+},
+{
+"n": "shipping.estimateshipping.zippostalcode.required",
+"v": "Zip / postal code is required"
+},
+{
+"n": "shipping.estimateshippingpopup.chooseshippingtitle",
+"v": "Shipping Method"
+},
+{
+"n": "shipping.estimateshippingpopup.city",
+"v": "City"
+},
+{
+"n": "shipping.estimateshippingpopup.country",
+"v": "Country"
+},
+{
+"n": "shipping.estimateshippingpopup.noshippingoptions",
+"v": "No shipping options"
+},
+{
+"n": "shipping.estimateshippingpopup.pickup.pricefrom",
+"v": "From {0}"
+},
+{
+"n": "shipping.estimateshippingpopup.product.isnotfound",
+"v": "Product is not found"
+},
+{
+"n": "shipping.estimateshippingpopup.selectshippingoption.button",
+"v": "Apply"
+},
+{
+"n": "shipping.estimateshippingpopup.shippingoption.estimateddelivery",
+"v": "Estimated Delivery"
+},
+{
+"n": "shipping.estimateshippingpopup.shippingoption.isnotfound",
+"v": "Selected shipping option is not found"
+},
+{
+"n": "shipping.estimateshippingpopup.shippingoption.name",
+"v": "Name"
+},
+{
+"n": "shipping.estimateshippingpopup.shippingoption.price",
+"v": "Price"
+},
+{
+"n": "shipping.estimateshippingpopup.shiptotitle",
+"v": "Ship to"
+},
+{
+"n": "shipping.estimateshippingpopup.stateprovince",
+"v": "State / province"
+},
+{
+"n": "shipping.estimateshippingpopup.zippostalcode",
+"v": "Zip / postal code"
+},
+{
+"n": "shippingmethod.notavailablemethodserror",
+"v": "Your order cannot be completed at this time as there is no shipping methods available for it. Please make necessary changes in your shipping address."
+},
+{
+"n": "shippingmethod.specifymethoderror",
+"v": "Please specify shipping method."
+},
+{
+"n": "shoppingcart",
+"v": "Shopping cart"
+},
+{
+"n": "shoppingcart.addtocart",
+"v": "Add to cart"
+},
+{
+"n": "shoppingcart.addtocart.update",
+"v": "Update"
+},
+{
+"n": "shoppingcart.addtocomparelist",
+"v": "Add to compare list"
+},
+{
+"n": "shoppingcart.addtowishlist",
+"v": "Add to wishlist"
+},
+{
+"n": "shoppingcart.allowedquantities",
+"v": "Allowed quantities for this product: {0}"
+},
+{
+"n": "shoppingcart.associatedattributewarning",
+"v": "{0}. {1}. {2}"
+},
+{
+"n": "shoppingcart.availabilityrange",
+"v": "Available in {0}"
+},
+{
+"n": "shoppingcart.buyingdisabled",
+"v": "Buying is disabled for this product"
+},
+{
+"n": "shoppingcart.cannotloadproduct",
+"v": "Product (Id={0}) cannot be loaded"
+},
+{
+"n": "shoppingcart.cannotmixstandardandautoshipproducts",
+"v": "Your cart has standard and auto-ship (recurring) items. Only one product type is allowed per order."
+},
+{
+"n": "shoppingcart.cartisempty",
+"v": "Your Shopping Cart is empty!"
+},
+{
+"n": "shoppingcart.checkoutattributes.priceadjustment",
+"v": "{0} [{1}]"
+},
+{
+"n": "shoppingcart.conflictingshipmentschedules",
+"v": "Your cart has auto-ship (recurring) items with conflicting shipment schedules. Only one auto-ship schedule is allowed per order."
+},
+{
+"n": "shoppingcart.continueshopping",
+"v": "Continue shopping"
+},
+{
+"n": "shoppingcart.crosssells",
+"v": "Based on your selection, you may be interested in the following items"
+},
+{
+"n": "shoppingcart.customerenteredprice.rangeerror",
+"v": "The price must be from {0} to {1}"
+},
+{
+"n": "shoppingcart.dateofbirthrequired",
+"v": "This product has age restrictions. Please specify your age in the account details."
+},
+{
+"n": "shoppingcart.discount.cannotbeused",
+"v": "You cannot use this discount coupon because the validation conditions are not met"
+},
+{
+"n": "shoppingcart.discount.cannotbeusedanymore",
+"v": "Sorry, you've used this discount already"
+},
+{
+"n": "shoppingcart.discount.cannotbeusedwithgiftcards",
+"v": "Sorry, this discount cannot be used with gift cards in the cart"
+},
+{
+"n": "shoppingcart.discount.expired",
+"v": "Sorry, this offer is expired"
+},
+{
+"n": "shoppingcart.discount.notstartedyet",
+"v": "Sorry, this offer is not started yet"
+},
+{
+"n": "shoppingcart.discountcouponcode",
+"v": "Discount Code"
+},
+{
+"n": "shoppingcart.discountcouponcode.activated",
+"v": "Coupon code ({0}) is activated! The discount will be applied to your order."
+},
+{
+"n": "shoppingcart.discountcouponcode.applied",
+"v": "The coupon code was applied"
+},
+{
+"n": "shoppingcart.discountcouponcode.button",
+"v": "Apply coupon"
+},
+{
+"n": "shoppingcart.discountcouponcode.cannotbefound",
+"v": "The coupon code cannot be found"
+},
+{
+"n": "shoppingcart.discountcouponcode.currentcode",
+"v": "Entered coupon code - {0}"
+},
+{
+"n": "shoppingcart.discountcouponcode.empty",
+"v": "The coupon code is empty"
+},
+{
+"n": "shoppingcart.discountcouponcode.invalid",
+"v": "This coupon code ({0}) is invalid or no longer available."
+},
+{
+"n": "shoppingcart.discountcouponcode.label",
+"v": "Enter discount coupon code"
+},
+{
+"n": "shoppingcart.discountcouponcode.tooltip",
+"v": "Enter your coupon here"
+},
+{
+"n": "shoppingcart.discountcouponcode.wrongdiscount",
+"v": "The coupon code you entered couldn't be applied to your order"
+},
+{
+"n": "shoppingcart.estimateshipping.button",
+"v": "Estimate shipping"
+},
+{
+"n": "shoppingcart.fileuploaded",
+"v": "Your file successfully uploaded!"
+},
+{
+"n": "shoppingcart.giftcardcouponcode",
+"v": "Gift Cards"
+},
+{
+"n": "shoppingcart.giftcardcouponcode.applied",
+"v": "The gift card code was applied"
+},
+{
+"n": "shoppingcart.giftcardcouponcode.button",
+"v": "Add gift card"
+},
+{
+"n": "shoppingcart.giftcardcouponcode.dontworkwithautoshipproducts",
+"v": "You cannot use gift cards with auto-ship (recurring) items."
+},
+{
+"n": "shoppingcart.giftcardcouponcode.dontworkwithgiftcards",
+"v": "You cannot use gift cards with other gift cards."
+},
+{
+"n": "shoppingcart.giftcardcouponcode.label",
+"v": "Enter gift card code"
+},
+{
+"n": "shoppingcart.giftcardcouponcode.tooltip",
+"v": "Enter gift card code"
+},
+{
+"n": "shoppingcart.giftcardcouponcode.wronggiftcard",
+"v": "The coupon code you entered couldn't be applied to your order"
+},
+{
+"n": "shoppingcart.headerquantity",
+"v": "({0})"
+},
+{
+"n": "shoppingcart.image",
+"v": "Image"
+},
+{
+"n": "shoppingcart.itemtotal",
+"v": "Total"
+},
+{
+"n": "shoppingcart.itemyousave",
+"v": "You save: {0}"
+},
+{
+"n": "shoppingcart.maximumdiscountedqty",
+"v": "Discounted qty: {0}"
+},
+{
+"n": "shoppingcart.maximumquantity",
+"v": "The maximum quantity allowed for purchase is {0}."
+},
+{
+"n": "shoppingcart.maximumshoppingcartitems",
+"v": "The maximum number of distinct products allowed in the cart is {0}."
+},
+{
+"n": "shoppingcart.maximumuploadedfilesize",
+"v": "Maximum file size is {0} KB"
+},
+{
+"n": "shoppingcart.maximumwishlistitems",
+"v": "The maximum number of distinct products allowed in the wishlist is {0}."
+},
+{
+"n": "shoppingcart.mini.items",
+"v": "{0} item(s)"
+},
+{
+"n": "shoppingcart.mini.itemstext",
+"v": "There are {0} in your cart."
+},
+{
+"n": "shoppingcart.mini.noitems",
+"v": "You have no items in your shopping cart."
+},
+{
+"n": "shoppingcart.mini.quantity",
+"v": "Quantity"
+},
+{
+"n": "shoppingcart.mini.unitprice",
+"v": "Unit price"
+},
+{
+"n": "shoppingcart.mini.viewcart",
+"v": "Go to cart"
+},
+{
+"n": "shoppingcart.minimumagetopurchase",
+"v": "This product is available to customers who are {0} years of age or older"
+},
+{
+"n": "shoppingcart.minimumquantity",
+"v": "The minimum quantity allowed for purchase is {0}."
+},
+{
+"n": "shoppingcart.notavailable",
+"v": "Product is not available"
+},
+{
+"n": "shoppingcart.outofstock",
+"v": "Out of stock"
+},
+{
+"n": "shoppingcart.preorder",
+"v": "Pre-order"
+},
+{
+"n": "shoppingcart.preorderavailability",
+"v": "pre-order availability"
+},
+{
+"n": "shoppingcart.product(s)",
+"v": "Product(s)"
+},
+{
+"n": "shoppingcart.productdeleted",
+"v": "Product is deleted"
+},
+{
+"n": "shoppingcart.productunpublished",
+"v": "Product is not published"
+},
+{
+"n": "shoppingcart.quantity",
+"v": "Qty."
+},
+{
+"n": "shoppingcart.quantityexceedsstock",
+"v": "Your quantity exceeds stock on hand. The maximum quantity that can be added is {0}."
+},
+{
+"n": "shoppingcart.quantityshouldpositive",
+"v": "Quantity should be positive"
+},
+{
+"n": "shoppingcart.recipientemailerror",
+"v": "Enter valid recipient email"
+},
+{
+"n": "shoppingcart.recipientnameerror",
+"v": "Enter valid recipient name"
+},
+{
+"n": "shoppingcart.recurringperiod",
+"v": "[Auto-ship, Every {0} {1}]"
+},
+{
+"n": "shoppingcart.remove",
+"v": "Remove"
+},
+{
+"n": "shoppingcart.rent",
+"v": "Rent"
+},
+{
+"n": "shoppingcart.rental.enterenddate",
+"v": "Enter rental end date"
+},
+{
+"n": "shoppingcart.rental.enterstartdate",
+"v": "Enter rental start date"
+},
+{
+"n": "shoppingcart.rental.formatteddate",
+"v": "Start date: {0}. End date: {1}."
+},
+{
+"n": "shoppingcart.rental.startdatelessenddate",
+"v": "Rental start date should be less than end date"
+},
+{
+"n": "shoppingcart.rental.startdateshouldbefuture",
+"v": "Rental start date should be the future date"
+},
+{
+"n": "shoppingcart.reorderwarning",
+"v": "Some products are not available anymore, so they weren't added to the cart."
+},
+{
+"n": "shoppingcart.requiredproductupdatewarning",
+"v": "This product is required in the quantity of {0}"
+},
+{
+"n": "shoppingcart.requiredproductwarning",
+"v": "This product requires the following product is added to the cart in the quantity of {1}: {0}"
+},
+{
+"n": "shoppingcart.selectattribute",
+"v": "Please select {0}"
+},
+{
+"n": "shoppingcart.selectvendortocheckout",
+"v": "Please select a vendor before proceeding to checkout"
+},
+{
+"n": "shoppingcart.senderemailerror",
+"v": "Enter valid sender email"
+},
+{
+"n": "shoppingcart.sendernameerror",
+"v": "Enter valid sender name"
+},
+{
+"n": "shoppingcart.sku",
+"v": "SKU"
+},
+{
+"n": "shoppingcart.taxshipping.excltax",
+"v": "All prices are entered excluding tax. Excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "shoppingcart.taxshipping.incltax",
+"v": "All prices are entered including tax. Excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "shoppingcart.textboxmaximumlength",
+"v": "{0} : maximum length is {1} chars"
+},
+{
+"n": "shoppingcart.textboxminimumlength",
+"v": "{0} : minimum length is {1} chars"
+},
+{
+"n": "shoppingcart.totals.calculatedduringcheckout",
+"v": "Calculated during checkout"
+},
+{
+"n": "shoppingcart.totals.giftcardinfo",
+"v": "Gift Card"
+},
+{
+"n": "shoppingcart.totals.giftcardinfo.code",
+"v": "({0})"
+},
+{
+"n": "shoppingcart.totals.giftcardinfo.remaining",
+"v": "{0} remaining"
+},
+{
+"n": "shoppingcart.totals.ordertotal",
+"v": "Total"
+},
+{
+"n": "shoppingcart.totals.ordertotaldiscount",
+"v": "Discount"
+},
+{
+"n": "shoppingcart.totals.paymentmethodadditionalfee",
+"v": "Payment method additional fee"
+},
+{
+"n": "shoppingcart.totals.rewardpoints",
+"v": "{0} reward points"
+},
+{
+"n": "shoppingcart.totals.rewardpoints.willearn",
+"v": "You will earn"
+},
+{
+"n": "shoppingcart.totals.rewardpoints.willearn.point",
+"v": "{0} points"
+},
+{
+"n": "shoppingcart.totals.shipping",
+"v": "Shipping"
+},
+{
+"n": "shoppingcart.totals.shipping.method",
+"v": "({0})"
+},
+{
+"n": "shoppingcart.totals.shipping.notrequired",
+"v": "Not required"
+},
+{
+"n": "shoppingcart.totals.subtotal",
+"v": "Sub-Total"
+},
+{
+"n": "shoppingcart.totals.subtotaldiscount",
+"v": "Discount"
+},
+{
+"n": "shoppingcart.totals.tax",
+"v": "Tax"
+},
+{
+"n": "shoppingcart.totals.taxrateline",
+"v": "Tax {0}%"
+},
+{
+"n": "shoppingcart.unitprice",
+"v": "Price"
+},
+{
+"n": "shoppingcart.updatecart",
+"v": "Update shopping cart"
+},
+{
+"n": "shoppingcart.vendorlist",
+"v": "Vendor"
+},
+{
+"n": "shoppingcart.vendorlist.all",
+"v": "All"
+},
+{
+"n": "shoppingcart.vendorname",
+"v": "Vendor name"
+},
+{
+"n": "shoppingcart.wishlistdisabled",
+"v": "Wishlist is disabled for this product"
+},
+{
+"n": "sitemap",
+"v": "Sitemap"
+},
+{
+"n": "sitemap.blogposts",
+"v": "Blog posts"
+},
+{
+"n": "sitemap.categories",
+"v": "Categories"
+},
+{
+"n": "sitemap.description",
+"v": "View the sitemap for this website below, with links to each of the pages and brief descriptions of what to find in each section"
+},
+{
+"n": "sitemap.general",
+"v": "General"
+},
+{
+"n": "sitemap.manufacturers",
+"v": "Manufacturers"
+},
+{
+"n": "sitemap.products",
+"v": "Products"
+},
+{
+"n": "sitemap.producttags",
+"v": "Product tags"
+},
+{
+"n": "storeclosed",
+"v": "This store is currently closed"
+},
+{
+"n": "storeclosed.hint",
+"v": "Please check back in a little while."
+},
+{
+"n": "storetheme",
+"v": "Select store theme"
+},
+{
+"n": "tax.exclusive",
+"v": "Show prices tax exclusive"
+},
+{
+"n": "tax.inclusive",
+"v": "Show prices tax inclusive"
+},
+{
+"n": "tax.selector.label",
+"v": "Tax selector"
+},
+{
+"n": "topic.button",
+"v": "Enter"
+},
+{
+"n": "topic.enterpassword",
+"v": "Please enter password to access this content:"
+},
+{
+"n": "topic.wrongpassword",
+"v": "Wrong password"
+},
+{
+"n": "validation.password.isnotempty",
+"v": "Password is required."
+},
+{
+"n": "validation.password.lengthvalidation",
+"v": "must have at least {0} characters and not greater than {1} characters"
+},
+{
+"n": "validation.password.requiredigit",
+"v": "must have at least one digit"
+},
+{
+"n": "validation.password.requirelowercase",
+"v": "must have at least one lowercase"
+},
+{
+"n": "validation.password.requirenonalphanumeric",
+"v": "must have at least one special character (e.g. #?!@$%^&*-)"
+},
+{
+"n": "validation.password.requireuppercase",
+"v": "must have at least one uppercase"
+},
+{
+"n": "validation.password.rule",
+"v": "Password must meet the following rules: "
+},
+{
+"n": "vendors",
+"v": "Vendors"
+},
+{
+"n": "wishlist",
+"v": "Wishlist"
+},
+{
+"n": "wishlist.addcustomwishlist",
+"v": "Custom wishlist"
+},
+{
+"n": "wishlist.addnewwishlist",
+"v": "Add new wishlist"
+},
+{
+"n": "wishlist.addtocart.error",
+"v": "Some product(s) from wishlist could not be moved to the cart for some reasons."
+},
+{
+"n": "wishlist.addtocart.noaddeditems",
+"v": "No products selected to add to cart."
+},
+{
+"n": "wishlist.cartisempty",
+"v": "The wishlist is empty!"
+},
+{
+"n": "wishlist.default",
+"v": "Wishlist"
+},
+{
+"n": "wishlist.deletewishlist",
+"v": "Delete wishlist"
+},
+{
+"n": "wishlist.duplicatename",
+"v": "A wishlist with this name already exists."
+},
+{
+"n": "wishlist.emailafriend",
+"v": "Email a friend"
+},
+{
+"n": "wishlist.emailafriend.button",
+"v": "Send email"
+},
+{
+"n": "wishlist.emailafriend.friendemail",
+"v": "Friend's email"
+},
+{
+"n": "wishlist.emailafriend.friendemail.hint",
+"v": "Enter friend's email."
+},
+{
+"n": "wishlist.emailafriend.friendemail.required",
+"v": "Enter friend's email"
+},
+{
+"n": "wishlist.emailafriend.onlyregisteredusers",
+"v": "Only registered customers can use email a friend feature"
+},
+{
+"n": "wishlist.emailafriend.personalmessage",
+"v": "Personal message"
+},
+{
+"n": "wishlist.emailafriend.personalmessage.hint",
+"v": "Enter personal message (optional)."
+},
+{
+"n": "wishlist.emailafriend.successfullysent",
+"v": "Your message has been sent."
+},
+{
+"n": "wishlist.emailafriend.title",
+"v": "Email your wishlist to a friend"
+},
+{
+"n": "wishlist.emailafriend.youremailaddress",
+"v": "Your email address"
+},
+{
+"n": "wishlist.emailafriend.youremailaddress.hint",
+"v": "Enter your email address."
+},
+{
+"n": "wishlist.emailafriend.youremailaddress.required",
+"v": "Enter your email"
+},
+{
+"n": "wishlist.enterwishlistname",
+"v": "Enter wishlist name"
+},
+{
+"n": "wishlist.headerquantity",
+"v": "({0})"
+},
+{
+"n": "wishlist.maximumnumberreached",
+"v": "You cannot create more than {0} custom wishlists."
+},
+{
+"n": "wishlist.movetocustomwishlist",
+"v": "Move to wishlist"
+},
+{
+"n": "wishlist.multiplewishlistnotforguest",
+"v": "The multiple wishlist functionality is only available to registered customers."
+},
+{
+"n": "wishlist.namerequired",
+"v": "A wishlist name is required."
+},
+{
+"n": "wishlist.notallowmultiplewishlist",
+"v": "Multiple wishlist functionality is disabled."
+},
+{
+"n": "wishlist.notfound",
+"v": "Wishlist not found."
+},
+{
+"n": "wishlist.renamecustomwishlist",
+"v": "Rename wishlist"
+},
+{
+"n": "wishlist.selectwishlist",
+"v": "Specify your wishlist"
+},
+{
+"n": "wishlist.taxshipping.excltax",
+"v": "All prices are entered excluding tax. Excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "wishlist.taxshipping.incltax",
+"v": "All prices are entered including tax. Excluding <a href=\"{0}\">shipping</a>"
+},
+{
+"n": "wishlist.updatecart",
+"v": "Update wishlist"
+},
+{
+"n": "wishlist.wishlistof",
+"v": "Wishlist of {0}"
+},
+{
+"n": "wishlist.yourwishlisturl",
+"v": "Your wishlist URL for sharing"
+}
+]

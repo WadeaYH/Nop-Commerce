@@ -1,0 +1,83 @@
+@model ConfigurationModel
+
+@{
+    Layout = "_ConfigurePlugin";
+    var keyStatusClass = Model.KeyStatus == "Missing" ? "callout-warning" : "callout-success";
+}
+
+<form asp-controller="AiAssistant" asp-action="Configure" method="post" autocomplete="off">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card card-default">
+                <div class="card-body">
+                    @Html.Raw(T("Plugins.Widgets.AiAssistant.Description"))
+
+                    <div class="callout @keyStatusClass">
+                        @T("Plugins.Widgets.AiAssistant.KeyStatus." + Model.KeyStatus)
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <nop-label asp-for="Enabled" />
+                        </div>
+                        <div class="col-md-9">
+                            <nop-editor asp-for="Enabled" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <nop-label asp-for="ApiKey" />
+                        </div>
+                        <div class="col-md-9">
+                            <input asp-for="ApiKey" type="password" class="form-control" autocomplete="new-password" value="" placeholder="sk-..." />
+                            @if (Model.KeyStatus == "Saved")
+                            {
+                                <div class="form-check mt-2">
+                                    <input asp-for="ClearApiKey" class="form-check-input" />
+                                    <label asp-for="ClearApiKey" class="form-check-label">@T("Plugins.Widgets.AiAssistant.ClearKey")</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <nop-label asp-for="ModelName" />
+                        </div>
+                        <div class="col-md-9">
+                            <nop-editor asp-for="ModelName" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <nop-label asp-for="ApiBaseUrl" />
+                        </div>
+                        <div class="col-md-9">
+                            <nop-editor asp-for="ApiBaseUrl" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <nop-label asp-for="MaxProductsPerSearch" />
+                        </div>
+                        <div class="col-md-9">
+                            <nop-editor asp-for="MaxProductsPerSearch" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <nop-label asp-for="ExtraInstructions" />
+                        </div>
+                        <div class="col-md-9">
+                            <nop-textarea asp-for="ExtraInstructions" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-9 offset-md-3">
+                            <input type="submit" name="save" class="btn btn-primary" value="@T("Admin.Common.Save")" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>

@@ -1,0 +1,11 @@
+{
+  "Group": "Widgets",
+  "FriendlyName": "AI shopping assistant (OpenAI)",
+  "SystemName": "Widgets.AiAssistant",
+  "Version": "1.00",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "Store team",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Widgets.AiAssistant.dll",
+  "Description": "AI chatbot that recommends products from the catalog, answers store questions, tracks orders for signed-in customers and adds products to the cart. Replies in English or Arabic."
+}
