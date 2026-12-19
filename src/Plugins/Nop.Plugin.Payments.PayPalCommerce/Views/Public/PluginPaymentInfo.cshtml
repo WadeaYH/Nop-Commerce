@@ -12,10 +12,29 @@
     </div>
     <div class="page-body checkout-data">
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutPaymentInfoTop, additionalData = Model })
-        <div class="section payment-info">
-            <div class="info">
+        <div class="section payment-info pk-pay">
+            <div class="pk-pay-head">
+                <span class="pk-pay-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
+                <div>
+                    <h2>@T("Plugins.Payments.PayPalCommerce.Pk.Title")</h2>
+                    <p>@T("Plugins.Payments.PayPalCommerce.Pk.Subtitle")</p>
+                </div>
+            </div>
+            @if (settings.UseSandbox)
+            {
+                <div class="pk-pay-test">
+                    <strong>@T("Plugins.Payments.PayPalCommerce.Pk.TestTitle")</strong>
+                    <span>@T("Plugins.Payments.PayPalCommerce.Pk.TestText")</span>
+                </div>
+            }
+            <div class="info pk-pay-box">
                 @await Component.InvokeAsync(typeof(ButtonsViewComponent), new { widgetZone = "paypal_payment_info" })
             </div>
+            <ul class="pk-pay-perks">
+                <li>@T("Plugins.Payments.PayPalCommerce.Pk.Perk1")</li>
+                <li>@T("Plugins.Payments.PayPalCommerce.Pk.Perk2")</li>
+                <li>@T("Plugins.Payments.PayPalCommerce.Pk.Perk3")</li>
+            </ul>
         </div>
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutPaymentInfoBottom, additionalData = Model })
         <div class="section order-summary">

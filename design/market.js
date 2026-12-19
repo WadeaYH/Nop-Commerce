@@ -653,12 +653,20 @@
     var k = 0;
     setInterval(function () { if (document.activeElement !== input && !input.value) input.setAttribute('placeholder', k % 2 ? basePh : T.tries[(k >> 1) % T.tries.length]); k++; }, 2600);
 
+    // Some browsers (Brave, Chrome) ignore autocomplete="off" and drop their own history list over the panel.
+    // A one-off field name has no history; the real name comes back just before the form is sent.
+    input.setAttribute('name', 'mk_q_' + Math.random().toString(36).slice(2, 8));
+    form.addEventListener('submit', function () { input.setAttribute('name', 'q'); }, true);
+    var recentT = rtl ? 'عمليات بحثك الأخيرة' : 'Your recent searches';
+    var removeT = rtl ? 'إزالة' : 'Remove';
     var pop = document.createElement('div'); pop.className = 'mk-spop'; pop.hidden = true;
     pop.innerHTML = '<h4>' + T.popular + '</h4><div class="chips">' + POP.map(function (p, i) {
       return '<a style="animation-delay:' + (i * 30) + 'ms" href="' + prefix + '/search?q=' + encodeURIComponent(p.toLowerCase()) + '"><b>↗</b>' + esc(p) + '</a>';
     }).join('') + '</div><h4>' + T.cats + '</h4><div class="cats">' + T.catNames.map(function (c) {
       return '<a href="' + prefix + '/' + c[2] + '">' + esc(c[0]) + '<span>' + esc(c[1]) + '</span></a>';
     }).join('') + '</div>';
+    pop.insertAdjacentHTML('afterbegin', '<div class="mk-recent" hidden><h4>' + recentT + '</h4><div class="chips"></div></div>');
+    var recentBox = pop.querySelector('.mk-recent');
     box.style.position = 'relative';
     box.appendChild(pop);
     function sync() { pop.hidden = !(document.activeElement === input && !input.value.trim()); }
@@ -679,6 +687,29 @@
       e.preventDefault(); e.stopImmediatePropagation();
       form.classList.remove('mk-search-shake'); void form.offsetWidth; form.classList.add('mk-search-shake'); input.focus();
     }, true);
+    // nopCommerce opens its own "recent searches" list on an empty box: move those into the panel as chips
+    if (window.jQuery) jQuery(input).on('autocompleteopen', function () {
+      if (input.value.trim()) return;
+      var ul = box.querySelector('.ui-autocomplete');
+      if (!ul) return;
+      var items = [].slice.call(ul.querySelectorAll('li')).filter(function (li) { return li.querySelector('.search-box-remove'); });
+      ul.style.display = 'none';
+      var chips = recentBox.querySelector('.chips');
+      chips.innerHTML = '';
+      items.forEach(function (li) {
+        var a = li.querySelector('a'); var term = (a ? a.textContent : li.textContent).replace(/x$/, '').trim();
+        if (!term) return;
+        var chip = document.createElement('span'); chip.className = 'mk-rchip';
+        chip.innerHTML = '<a href="' + prefix + '/search?q=' + encodeURIComponent(term) + '"><b>↺</b>' + esc(term) + '</a><button type="button" aria-label="' + removeT + ' ' + esc(term) + '">×</button>';
+        chip.querySelector('button').addEventListener('click', function () {
+          chip.classList.add('mk-leaving'); setTimeout(function () { chip.remove(); if (!chips.children.length) recentBox.hidden = true; }, 250);
+          li.querySelector('.search-box-remove').click();
+        });
+        chips.appendChild(chip);
+      });
+      recentBox.hidden = !chips.children.length;
+      sync();
+    });
     // highlight the typed words in the suggestions
     if (window.jQuery) jQuery(input).on('autocompleteopen', function () {
       var words = input.value.trim().split(/\s+/).filter(function (w) { return w.length > 1; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
@@ -732,5 +763,146 @@
     e.innerHTML = '<svg class="mk-wl-heart" viewBox="0 0 110 100" aria-hidden="true"><path d="M55 92S8 63 8 31A24 24 0 0155 18a24 24 0 0147 13c0 32-47 61-47 61z" fill="#1f2430" stroke="#ff6b5e" stroke-width="5" stroke-dasharray="10 8"/><rect x="38" y="38" width="8" height="12" rx="2" fill="#b8f04a"/><rect x="64" y="38" width="8" height="12" rx="2" fill="#b8f04a"/><path d="M44 60q11 8 22 0" fill="none" stroke="#b8f04a" stroke-width="4" stroke-linecap="round"/></svg>' +
       '<h2>' + T.emptyT + '</h2><p>' + T.emptyP + '</p><div class="mk-wl-links"><a href="' + prefix + '/games">' + T.browse + '</a><a href="' + prefix + '/' + T.more[1] + '">' + T.more[0] + '</a></div>';
     none.after(e);
+  }
+})();
+
+/* Login and register: a split layout with an animated side panel, cleaner forms and a password meter. */
+(function () {
+  'use strict';
+  var login = document.querySelector('.login-page');
+  var reg = document.querySelector('.registration-page');
+  if (!login && !reg) return;
+  var rtl = document.documentElement.getAttribute('dir') === 'rtl';
+  var lang = location.pathname.match(/^\/(en|ar)(\/|$)/);
+  var prefix = lang ? '/' + lang[1] : '';
+  var T = rtl ? {
+    lTag: 'أهلاً بعودتك', lH: 'سجّل دخولك وأكمل اللعب', lP: 'طلباتك وقائمة أمنياتك ورموزك كلها في مكان واحد.',
+    rTag: 'حساب جديد', rH: 'أنشئ حسابك في 30 ثانية', rP: 'احصل على رموز الألعاب فوراً وتابع كل طلباتك.', rForm: 'إنشاء حساب', rFormSub: 'كل ما نحتاجه اسمك وبريدك وكلمة مرور.',
+    perks: ['الرمز يصلك بعد الدفع بثوانٍ', 'خصم 5$ على أول طلب بالكود WELCOME5', 'ادفع بالدولار أو الدينار أو الريال'],
+    stats: [['67', 'منتج'], ['6', 'عملات'], ['24/7', 'مساعد']],
+    form: 'تسجيل الدخول', formSub: 'أدخل بريدك وكلمة المرور.', newQ: 'جديد هنا؟', newA: 'أنشئ حساباً',
+    have: 'لديك حساب؟', haveA: 'سجّل الدخول', regBtn: 'أنشئ حسابي', news: 'أرسل لي العروض والألعاب الجديدة', newsSub: 'رسالة واحدة في الأسبوع كحد أقصى',
+    sec: ['بياناتك', 'كلمة المرور'], str: ['ضعيفة', 'مقبولة', 'جيدة', 'قوية'], match: 'كلمتا المرور متطابقتان', noMatch: 'كلمتا المرور غير متطابقتين'
+  } : {
+    lTag: 'Welcome back', lH: 'Log in and keep playing', lP: 'Your orders, wishlist and codes, all in one place.',
+    rTag: 'New account', rH: 'Create your account in 30 seconds', rP: 'Get your game codes instantly and track every order.', rForm: 'Sign up', rFormSub: 'All we need is your name, email and a password.',
+    perks: ['Your code arrives seconds after you pay', '$5 off your first order with WELCOME5', 'Pay in USD, JOD, SAR, AED, EGP or EUR'],
+    stats: [['67', 'products'], ['6', 'currencies'], ['24/7', 'assistant']],
+    form: 'Log in', formSub: 'Enter your email and password.', newQ: 'New here?', newA: 'Create an account',
+    have: 'Already have an account?', haveA: 'Log in', regBtn: 'Create my account', news: 'Send me deals and new games', newsSub: 'One email a week at most',
+    sec: ['Your details', 'Password'], str: ['Weak', 'Okay', 'Good', 'Strong'], match: 'Passwords match', noMatch: 'Passwords don\u2019t match'
+  };
+  function stage(tag, h, p) {
+    var el = document.createElement('aside');
+    el.className = 'mk-auth-stage';
+    el.setAttribute('aria-hidden', 'false');
+    el.innerHTML =
+      '<div class="mk-auth-art" aria-hidden="true">' +
+        '<span class="mk-fl k1"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12.5 12H21M18 12v3.5M21 12v2.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>' +
+        '<span class="mk-fl k2"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 10.5v4M5.5 12.5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="11.5" r="1.3" fill="currentColor"/><circle cx="18" cy="13.8" r="1.3" fill="currentColor"/></svg></span>' +
+        '<span class="mk-fl k3">$</span><span class="mk-fl k4">★</span><span class="mk-fl k5"></span><span class="mk-fl k6"></span>' +
+        '<div class="mk-auth-bot"><i></i><i></i><b></b></div>' +
+      '</div>' +
+      '<span class="mk-auth-tag">' + tag + '</span><h2>' + h + '</h2><p>' + p + '</p>' +
+      '<ul class="mk-auth-perks">' + T.perks.map(function (x, i) { return '<li style="animation-delay:' + (300 + i * 120) + 'ms">' + x + '</li>'; }).join('') + '</ul>' +
+      '<div class="mk-auth-stats">' + T.stats.map(function (s) { return '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>';
+    return el;
+  }
+  function tilt(card) {
+    // the floating bits follow the pointer a little
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+  }
+
+  if (login) {
+    var blocks = login.querySelector('.customer-blocks');
+    var ret = login.querySelector('.returning-wrapper');
+    if (blocks && ret) {
+      login.classList.add('mk-auth');
+      var shell = document.createElement('div'); shell.className = 'mk-auth-card';
+      shell.appendChild(stage(T.lTag, T.lH, T.lP));
+      var side = document.createElement('div'); side.className = 'mk-auth-form';
+      var head = ret.querySelector('.title');
+      if (head) { head.textContent = T.form; head.insertAdjacentHTML('afterend', '<p class="mk-auth-sub">' + T.formSub + '</p>'); }
+      side.appendChild(ret);
+      side.insertAdjacentHTML('beforeend', '<p class="mk-auth-switch">' + T.newQ + ' <a href="' + prefix + '/register">' + T.newA + ' →</a></p>');
+      shell.appendChild(side);
+      blocks.replaceWith(shell);
+      tilt(shell);
+    }
+  }
+
+  if (reg) {
+    var formEl = reg.querySelector('form');
+    if (!formEl) return;
+    reg.classList.add('mk-auth');
+    var card = document.createElement('div'); card.className = 'mk-auth-card';
+    card.appendChild(stage(T.rTag, T.rH, T.rP));
+    var right = document.createElement('div'); right.className = 'mk-auth-form';
+    formEl.parentNode.insertBefore(card, formEl);
+    right.insertAdjacentHTML('afterbegin', '<h2 class="title">' + T.rForm + '</h2><p class="mk-auth-sub">' + T.rFormSub + '</p>');
+    right.appendChild(formEl);
+    right.insertAdjacentHTML('beforeend', '<p class="mk-auth-switch">' + T.have + ' <a href="' + prefix + '/login">' + T.haveA + ' →</a></p>');
+    card.appendChild(right);
+    tilt(card);
+
+    // section titles become small labels; first and last name sit side by side
+    var secs = formEl.querySelectorAll('section.fieldset');
+    secs.forEach(function (s) {
+      var t = s.querySelector('.title');
+      if (s.querySelector('#Password')) { s.classList.add('mk-sec-pass'); if (t) t.textContent = T.sec[1]; }
+      else if (s.querySelector('#FirstName')) { s.classList.add('mk-sec-me'); if (t) t.textContent = T.sec[0]; }
+      var news = s.querySelector('input[type="checkbox"][id^="NewsLetterSubscriptions"]');
+      if (news) {
+        s.classList.add('mk-sec-news');
+        var li = news.closest('li');
+        var lab = li && li.querySelector('label');
+        if (lab) {
+          lab.innerHTML = '<span class="mk-sw" aria-hidden="true"><i></i></span><span><b>' + T.news + '</b><small>' + T.newsSub + '</small></span>';
+          lab.prepend(news);
+        }
+      }
+    });
+    var fn = formEl.querySelector('#FirstName'), ln = formEl.querySelector('#LastName');
+    if (fn && ln) {
+      var row = document.createElement('div'); row.className = 'mk-pair';
+      var a = fn.closest('.inputs'), b = ln.closest('.inputs');
+      a.parentNode.insertBefore(row, a); row.appendChild(a); row.appendChild(b);
+    }
+    var btn = formEl.querySelector('#register-button');
+    if (btn) btn.innerHTML = '<span>' + T.regBtn + '</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    // password strength and match
+    var pw = formEl.querySelector('#Password'), pw2 = formEl.querySelector('#ConfirmPassword');
+    if (pw) {
+      var meter = document.createElement('div'); meter.className = 'mk-meter'; meter.setAttribute('aria-live', 'polite');
+      meter.innerHTML = '<div class="bars"><i></i><i></i><i></i><i></i></div><span></span>';
+      pw.closest('.inputs').appendChild(meter);
+      var bars = meter.querySelectorAll('i'), lbl = meter.querySelector('span');
+      pw.addEventListener('input', function () {
+        var v = pw.value, sc = 0;
+        if (v.length >= 6) sc++; if (v.length >= 10) sc++;
+        if (/[A-Z]/.test(v) && /[a-z]/.test(v)) sc++; if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) sc++;
+        sc = v ? Math.max(1, sc) : 0;
+        meter.dataset.s = sc;
+        bars.forEach(function (b, i) { b.classList.toggle('on', i < sc); });
+        lbl.textContent = sc ? T.str[sc - 1] : '';
+        check();
+      });
+    }
+    if (pw && pw2) {
+      var m = document.createElement('div'); m.className = 'mk-match';
+      pw2.closest('.inputs').appendChild(m);
+      var check = function () {
+        if (!pw2.value) { m.textContent = ''; m.className = 'mk-match'; return; }
+        var ok = pw2.value === pw.value;
+        m.textContent = ok ? '✓ ' + T.match : T.noMatch;
+        m.className = 'mk-match ' + (ok ? 'ok' : 'bad');
+      };
+      pw2.addEventListener('input', check);
+    } else { var check = function () {}; }
   }
 })();

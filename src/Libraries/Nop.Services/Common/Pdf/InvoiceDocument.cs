@@ -3,6 +3,7 @@ using iTextSharp.text;
 using iTextSharp.text.pdf;
 using PdfRpt.Core.Contracts;
 using PdfRpt.Core.Helper;
+using PdfRpt.FluentInterface;
 
 namespace Nop.Services.Common.Pdf;
 
@@ -13,119 +14,272 @@ public partial class InvoiceDocument : PdfDocument<ProductItem>
 {
     #region Utilities
 
+    // ---- branded look (PixelKeys) ----
+
+    protected virtual Font BrandFont(float size, int style = Font.NORMAL, BaseColor color = null)
+    {
+        return PdfBrand.Font(FontName, size, style, color ?? PdfBrand.Ink);
+    }
+
+    protected virtual string Text(string resourceKey, string fallback)
+    {
+        var value = GetResourceAsync(resourceKey, Language?.Id ?? 0).Result;
+        return string.IsNullOrEmpty(value) || value.Equals(resourceKey, StringComparison.OrdinalIgnoreCase) ? fallback : value;
+    }
+
+    protected virtual int Start => Element.ALIGN_LEFT;
+
+    protected virtual int End => Element.ALIGN_RIGHT;
+
+    protected virtual PdfPCell TextCell(string text, Font font, int align = Element.ALIGN_LEFT, float paddingTop = 1, float paddingBottom = 1, int colspan = 1)
+    {
+        var cell = new PdfPCell(new Phrase(text ?? string.Empty, font))
+        {
+            Border = 0,
+            HorizontalAlignment = align,
+            VerticalAlignment = Element.ALIGN_MIDDLE,
+            RunDirection = DocumentRunDirection,
+            PaddingTop = paddingTop,
+            PaddingBottom = paddingBottom,
+            PaddingLeft = 0,
+            PaddingRight = 0,
+            Colspan = colspan
+        };
+        cell.SetLeading(0f, PdfDocumentHelper.RELATIVE_LEADING);
+
+        return cell;
+    }
+
+    protected virtual PdfPCell CardCell(PdfPTable content, BaseColor fill, float padding = 14, BaseColor stroke = null, float radius = 12)
+    {
+        return new PdfPCell(content)
+        {
+            Border = 0,
+            Padding = padding,
+            RunDirection = DocumentRunDirection,
+            CellEvent = new PdfRoundedBackground(fill, radius, stroke, 3)
+        };
+    }
+
+    protected virtual PdfPTable Grid(int columns, float spacingAfter = 0)
+    {
+        return new PdfPTable(columns) { WidthPercentage = 100, RunDirection = DocumentRunDirection, SpacingAfter = spacingAfter };
+    }
+
+    protected virtual string LabelText<TLabel, TOut>(System.Linq.Expressions.Expression<Func<TLabel, TOut>> selector, params string[] args)
+    {
+        return LabelField(selector, BrandFont(9), Language, args).Content;
+    }
+
     protected virtual PdfGrid CreateAdressesInfo()
     {
-        var hasShipping = !string.IsNullOrEmpty(ShippingAddress.ShippingMethod);
-        var addressesTable = PdfDocumentHelper.BuildPdfGrid(numColumns: hasShipping ? 2 : 1, DocumentRunDirection);
+        var cards = PdfDocumentHelper.BuildPdfGrid(numColumns: 2, DocumentRunDirection);
+        cards.SpacingAfter = 16;
 
-        var billingInfo = PdfDocumentHelper.BuildPdfPCell(BuildAddressTable<InvoiceDocument>(source => BillingAddress, BillingAddress), DocumentRunDirection);
-        addressesTable.AddCell(billingInfo);
+        // who it's for
+        var bill = Grid(1);
+        bill.AddCell(TextCell(LabelText<InvoiceDocument, AddressItem>(x => x.BillingAddress).ToUpperInvariant(), BrandFont(7.5f, Font.BOLD, PdfBrand.Muted), Start, 0, 6));
+        if (!string.IsNullOrEmpty(BillingAddress.Name))
+            bill.AddCell(TextCell(BillingAddress.Name, BrandFont(12, Font.BOLD), Start, 0, 3));
+        if (!string.IsNullOrEmpty(BillingAddress.Company))
+            bill.AddCell(TextCell(BillingAddress.Company, BrandFont(9, Font.NORMAL, PdfBrand.InkSoft)));
+        if (!string.IsNullOrEmpty(BillingAddress.AddressLine))
+            bill.AddCell(TextCell(BillingAddress.AddressLine, BrandFont(9, Font.NORMAL, PdfBrand.InkSoft)));
+        if (!string.IsNullOrEmpty(BillingAddress.Phone))
+            bill.AddCell(TextCell(BillingAddress.Phone, BrandFont(9, Font.NORMAL, PdfBrand.InkSoft)));
+        if (!string.IsNullOrEmpty(BillingAddress.VATNumber))
+            bill.AddCell(TextCell($"{LabelText<AddressItem, string>(x => x.VATNumber)}: {BillingAddress.VATNumber}", BrandFont(9, Font.NORMAL, PdfBrand.InkSoft)));
+        foreach (var value in BillingAddress.CustomValues)
+            bill.AddCell(TextCell($"{value.Name}: {value.Value}", BrandFont(9, Font.NORMAL, PdfBrand.InkSoft)));
+        cards.AddCell(CardCell(bill, PdfBrand.Soft));
 
-        if (hasShipping)
+        // how it was paid and delivered
+        var info = Grid(2);
+        info.SetWidths([2, 3]);
+        info.AddCell(TextCell(Text("PixelKeys.Pdf.OrderDetails", Language?.Rtl == true ? "تفاصيل الطلب" : "Order details").ToUpperInvariant(), BrandFont(7.5f, Font.BOLD, PdfBrand.Muted), Start, 0, 6, colspan: 2));
+        void Row(string label, string value)
         {
-            var shippingInfo = PdfDocumentHelper.BuildPdfPCell(BuildAddressTable<InvoiceDocument>(source => ShippingAddress, ShippingAddress), DocumentRunDirection);
-            addressesTable.AddCell(shippingInfo);
+            if (string.IsNullOrEmpty(value))
+                return;
+            info.AddCell(TextCell(label, BrandFont(9, Font.NORMAL, PdfBrand.Muted), Start, 2, 2));
+            info.AddCell(TextCell(value, BrandFont(9, Font.BOLD), Start, 2, 2));
+        }
+        Row(LabelText<AddressItem, string>(x => x.PaymentMethod), BillingAddress.PaymentMethod);
+        var shippingMethod = ShippingAddress?.ShippingMethod;
+        Row(LabelText<AddressItem, string>(x => x.ShippingMethod), string.IsNullOrEmpty(shippingMethod)
+            ? Text("PixelKeys.Pdf.DigitalDelivery", Language?.Rtl == true ? "تسليم رقمي فوري" : "Instant digital delivery")
+            : shippingMethod);
+        Row(LabelText<InvoiceDocument, string>(x => x.OrderDateUser), OrderDateUser);
+        cards.AddCell(CardCell(info, PdfBrand.Soft));
+
+        // a real shipping address only when something is shipped
+        if (!string.IsNullOrEmpty(shippingMethod) && !string.IsNullOrEmpty(ShippingAddress?.AddressLine))
+        {
+            var ship = Grid(1);
+            ship.AddCell(TextCell(LabelText<InvoiceDocument, AddressItem>(x => x.ShippingAddress).ToUpperInvariant(), BrandFont(7.5f, Font.BOLD, PdfBrand.Muted), Start, 0, 6));
+            ship.AddCell(TextCell(ShippingAddress.Name, BrandFont(10, Font.BOLD)));
+            ship.AddCell(TextCell(ShippingAddress.AddressLine, BrandFont(9, Font.NORMAL, PdfBrand.InkSoft)));
+            var shipCell = CardCell(ship, PdfBrand.Soft);
+            shipCell.Colspan = 2;
+            cards.AddCell(shipCell);
         }
 
-        return addressesTable;
+        return cards;
     }
 
     protected virtual PdfGrid CreateInvoiceHeader()
     {
-        var headerTable = PdfDocumentHelper.BuildPdfGrid(numColumns: 2, DocumentRunDirection);
+        var wrapper = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
+        wrapper.SpacingAfter = 0;
 
-        var info = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
-        info.SpacingAfter = 15;
+        // dark band: logo on one side, big INVOICE and the order pill on the other
+        var band = Grid(2);
+        band.SetWidths([5, 4]);
 
-        info.AddCell(BuildPdfPCell<InvoiceDocument>(source => OrderNumberText, OrderNumberText));
-        info.AddCell(BuildHyperLinkCell<InvoiceDocument>(source => StoreUrl, StoreUrl));
-        info.AddCell(BuildTextCell<InvoiceDocument>(source => OrderDateUser, OrderDateUser));
-
-        headerTable.AddCell(PdfDocumentHelper.BuildPdfPCell(info, DocumentRunDirection, horizontalAlign: Element.ALIGN_LEFT));
-
+        var brand = new PdfPCell { Border = 0, Padding = 0, PaddingTop = 4, VerticalAlignment = Element.ALIGN_MIDDLE, RunDirection = DocumentRunDirection };
         if (LogoData is not null)
         {
             var logo = PdfImageHelper.GetITextSharpImageFromByteArray(LogoData);
-            headerTable.AddCell(new PdfPCell(logo, fit: true)
-            {
-                Border = 0,
-                FixedHeight = 65,
-                RunDirection = DocumentRunDirection,
-                VerticalAlignment = Element.ALIGN_CENTER,
-                HorizontalAlignment = Element.ALIGN_CENTER
-            });
+            logo.ScaleToFit(190f, 42f);
+            var logoTable = Grid(1);
+            logoTable.AddCell(new PdfPCell(logo, fit: false) { Border = 0, Padding = 0, HorizontalAlignment = Start, RunDirection = DocumentRunDirection });
+            brand.AddElement(logoTable);
         }
         else
         {
-            headerTable.AddCell(new PdfPCell(new Phrase())
-            {
-                Border = 0,
-                Padding = 0
-            });
+            var mark = Grid(1);
+            mark.AddCell(TextCell(Text("PixelKeys.Pdf.StoreName", "YOUR STORE"), BrandFont(18, Font.BOLD, PdfBrand.White), Start));
+            brand.AddElement(mark);
         }
+        if (!string.IsNullOrEmpty(StoreUrl))
+        {
+            var site = Grid(1);
+            var host = StoreUrl.Replace("https://", string.Empty).Replace("http://", string.Empty);
+            var link = new Anchor(host, BrandFont(8.5f, Font.NORMAL, PdfBrand.Lime)) { Reference = StoreUrl };
+            site.AddCell(new PdfPCell(new Phrase(link)) { Border = 0, PaddingTop = 8, PaddingLeft = 0, PaddingRight = 0, HorizontalAlignment = Start, RunDirection = DocumentRunDirection });
+            brand.AddElement(site);
+        }
+        band.AddCell(brand);
 
-        headerTable.AddCell(PdfDocumentHelper.BuildPdfPCell(CreateAdressesInfo(), DocumentRunDirection, collSpan: 2));
+        var title = Grid(1);
+        title.AddCell(TextCell(Text("PixelKeys.Pdf.Invoice", Language?.Rtl == true ? "فاتورة" : "INVOICE"), BrandFont(26, Font.BOLD, PdfBrand.White), End, 0, 4));
+        var pill = new PdfPTable(1) { WidthPercentage = 62, HorizontalAlignment = End, RunDirection = DocumentRunDirection };
+        pill.AddCell(new PdfPCell(new Phrase(LabelText<InvoiceDocument, string>(x => x.OrderNumberText, OrderNumberText), BrandFont(10, Font.BOLD)))
+        {
+            Border = 0,
+            HorizontalAlignment = Element.ALIGN_CENTER,
+            VerticalAlignment = Element.ALIGN_MIDDLE,
+            PaddingTop = 4,
+            PaddingBottom = 7,
+            RunDirection = DocumentRunDirection,
+            CellEvent = new PdfRoundedBackground(PdfBrand.Lime, 10, onTop: true)
+        });
+        title.AddCell(new PdfPCell(pill) { Border = 0, Padding = 0, PaddingTop = 4, HorizontalAlignment = End, RunDirection = DocumentRunDirection });
+        band.AddCell(new PdfPCell(title) { Border = 0, Padding = 0, VerticalAlignment = Element.ALIGN_MIDDLE, RunDirection = DocumentRunDirection });
 
-        return headerTable;
+        wrapper.AddCell(new PdfPCell(band)
+        {
+            Border = 0,
+            PaddingTop = 20,
+            PaddingBottom = 20,
+            PaddingLeft = 22,
+            PaddingRight = 22,
+            RunDirection = DocumentRunDirection,
+            CellEvent = new PdfRoundedBackground(PdfBrand.Ink, 16)
+        });
+        wrapper.AddCell(new PdfPCell(PdfBrand.PixelStrip(DocumentRunDirection)) { Border = 0, Padding = 0, PaddingLeft = 30, PaddingRight = 30 });
+        wrapper.AddCell(new PdfPCell(CreateAdressesInfo()) { Border = 0, Padding = 0, RunDirection = DocumentRunDirection });
+
+        return wrapper;
     }
 
     protected virtual PdfGrid CreateFooter(FooterData footerData)
     {
         var footerTable = PdfDocumentHelper.BuildPdfGrid(numColumns: 2, DocumentRunDirection);
 
-        if (!FooterTextColumn1.Any() && !FooterTextColumn2.Any())
-            return footerTable;
+        footerTable.AddCell(new PdfPCell(PdfBrand.PixelStrip(DocumentRunDirection, 2f)) { Border = 0, Padding = 0, Colspan = 2 });
 
-        var footer1Table = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
-        foreach (var line in FooterTextColumn1)
-            footer1Table.AddCell(BuildPdfPCell(line));
+        var thanks = Text("PixelKeys.Pdf.Thanks", Language?.Rtl == true ? "شكراً لأنك تلعب معنا! رموزك في صفحة طلبك." : "Thanks for playing with us! Your codes are waiting on your order page.");
+        footerTable.AddCell(TextCell(thanks, BrandFont(8.5f, Font.BOLD), Element.ALIGN_CENTER, 0, 4, colspan: 2));
 
-        var footer2Table = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
-        foreach (var line in FooterTextColumn2)
-            footer2Table.AddCell(BuildPdfPCell(line));
+        if (FooterTextColumn1.Any() || FooterTextColumn2.Any())
+        {
+            var footer1Table = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
+            foreach (var line in FooterTextColumn1)
+                footer1Table.AddCell(TextCell(line, BrandFont(7.5f, Font.NORMAL, PdfBrand.Muted)));
 
-        footerTable.AddCell(PdfDocumentHelper.BuildPdfPCell(footer1Table, DocumentRunDirection));
-        footerTable.AddCell(PdfDocumentHelper.BuildPdfPCell(footer2Table, DocumentRunDirection));
+            var footer2Table = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
+            foreach (var line in FooterTextColumn2)
+                footer2Table.AddCell(TextCell(line, BrandFont(7.5f, Font.NORMAL, PdfBrand.Muted)));
 
-        footerTable.AddCell(BuildPdfPCell($"- {footerData.CurrentPageNumber} -", collSpan: 2, horizontalAlign: Element.ALIGN_CENTER));
+            footerTable.AddCell(PdfDocumentHelper.BuildPdfPCell(footer1Table, DocumentRunDirection));
+            footerTable.AddCell(PdfDocumentHelper.BuildPdfPCell(footer2Table, DocumentRunDirection));
+        }
+
+        footerTable.AddCell(TextCell($"{footerData.CurrentPageNumber}", BrandFont(7.5f, Font.NORMAL, PdfBrand.Faint), Element.ALIGN_CENTER, 2, 0, colspan: 2));
 
         return footerTable;
     }
 
-    protected virtual PdfGrid CreateSummary()
+    protected virtual PdfPTable CreateSummary()
     {
-        var summaryData = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
+        var rows = Grid(2);
+        rows.SetWidths([3, 2]);
 
-        if (!string.IsNullOrEmpty(Totals.SubTotal))
-            summaryData.AddCell(BuildTextCell<InvoiceTotals>(totals => totals.SubTotal, Totals.SubTotal));
-        if (!string.IsNullOrEmpty(Totals.Discount))
-            summaryData.AddCell(BuildTextCell<InvoiceTotals>(totals => totals.Discount, Totals.Discount));
-        if (!string.IsNullOrEmpty(Totals.Shipping))
-            summaryData.AddCell(BuildTextCell<InvoiceTotals>(totals => totals.Shipping, Totals.Shipping));
-        if (!string.IsNullOrEmpty(Totals.PaymentMethodAdditionalFee))
-            summaryData.AddCell(BuildTextCell<InvoiceTotals>(totals => totals.PaymentMethodAdditionalFee, Totals.PaymentMethodAdditionalFee));
-        if (!string.IsNullOrEmpty(Totals.Tax))
-            summaryData.AddCell(BuildTextCell<InvoiceTotals>(totals => totals.Tax, Totals.Tax));
+        void Row(string label, string value, bool highlight = false)
+        {
+            if (string.IsNullOrEmpty(value))
+                return;
+            rows.AddCell(TextCell(label, BrandFont(9.5f, Font.NORMAL, highlight ? PdfBrand.LimeDeep : PdfBrand.Muted), Start, 4, 4));
+            rows.AddCell(TextCell(value, BrandFont(9.5f, Font.BOLD, highlight ? PdfBrand.LimeDeep : PdfBrand.Ink), End, 4, 4));
+        }
+        void Line(string text)
+        {
+            if (!string.IsNullOrEmpty(text))
+                rows.AddCell(TextCell(text, BrandFont(8.5f, Font.NORMAL, PdfBrand.Muted), Start, 2, 2, colspan: 2));
+        }
 
+        Row(LabelText<InvoiceTotals, string>(x => x.SubTotal), Totals.SubTotal);
+        Row(LabelText<InvoiceTotals, string>(x => x.Discount), Totals.Discount, highlight: true);
+        Row(LabelText<InvoiceTotals, string>(x => x.Shipping), Totals.Shipping);
+        Row(LabelText<InvoiceTotals, string>(x => x.PaymentMethodAdditionalFee), Totals.PaymentMethodAdditionalFee);
+        Row(LabelText<InvoiceTotals, string>(x => x.Tax), Totals.Tax);
         foreach (var rate in Totals.TaxRates)
-            summaryData.AddCell(BuildPdfPCell(rate));
-
+            Line(rate);
         foreach (var card in Totals.GiftCards)
-            summaryData.AddCell(BuildPdfPCell(card));
+            Line(card);
+        Row(LabelText<InvoiceTotals, string>(x => x.RewardPoints), Totals.RewardPoints);
 
-        if (!string.IsNullOrEmpty(Totals.RewardPoints))
-            summaryData.AddCell(BuildTextCell<InvoiceTotals>(totals => totals.RewardPoints, Totals.RewardPoints));
+        var summary = Grid(1);
+        summary.AddCell(new PdfPCell(rows) { Border = 0, Padding = 0, PaddingLeft = 4, PaddingRight = 4, PaddingBottom = 6, RunDirection = DocumentRunDirection });
+
         if (!string.IsNullOrEmpty(Totals.OrderTotal))
-            summaryData.AddCell(BuildTextCell<InvoiceTotals>(totals => totals.OrderTotal, Totals.OrderTotal));
+        {
+            var total = Grid(2);
+            total.SetWidths([1, 1]);
+            total.AddCell(TextCell(LabelText<InvoiceTotals, string>(x => x.OrderTotal), BrandFont(10, Font.BOLD), Start));
+            total.AddCell(TextCell(Totals.OrderTotal, BrandFont(15, Font.BOLD), End));
+            summary.AddCell(new PdfPCell(total)
+            {
+                Border = 0,
+                PaddingTop = 8,
+                PaddingBottom = 12,
+                PaddingLeft = 14,
+                PaddingRight = 14,
+                RunDirection = DocumentRunDirection,
+                CellEvent = new PdfRoundedBackground(PdfBrand.Lime, 12)
+            });
+        }
 
-        return summaryData;
+        return summary;
     }
 
     protected virtual PdfGrid CreateCheckoutAttributes()
     {
         var attributesData = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
 
-        attributesData.AddCell(BuildPdfPCell(CheckoutAttributes));
+        if (!string.IsNullOrEmpty(CheckoutAttributes))
+            attributesData.AddCell(TextCell(CheckoutAttributes, BrandFont(9, Font.NORMAL, PdfBrand.InkSoft)));
 
         return attributesData;
     }
@@ -138,27 +292,63 @@ public partial class InvoiceDocument : PdfDocument<ProductItem>
             return notesTable;
 
         notesTable.SetWidths([2, 5]);
+        notesTable.SpacingBefore = 14;
 
-        var fontBold = PdfDocumentHelper.GetFont(FontName, FontSize, DocumentFontStyle.Bold);
-        var label = LabelField<InvoiceDocument, List<(string, string)>>(invoice => invoice.OrderNotes, fontBold, Language);
-
-        notesTable.AddCell(
-            new PdfPCell(new Phrase(label))
-            {
-                Border = 0,
-                Colspan = 2,
-                HorizontalAlignment = Element.ALIGN_LEFT,
-                PaddingBottom = 5,
-                RunDirection = DocumentRunDirection,
-            });
+        notesTable.AddCell(TextCell(LabelText<InvoiceDocument, List<(string, string)>>(invoice => invoice.OrderNotes).ToUpperInvariant(), BrandFont(7.5f, Font.BOLD, PdfBrand.Muted), Start, 0, 6, colspan: 2));
 
         foreach (var (date, note) in OrderNotes)
         {
-            notesTable.AddCell(BuildPdfPCell(Language.Rtl ? date.FixWeakCharacters() : date));
-            notesTable.AddCell(BuildPdfPCell(note));
+            notesTable.AddCell(TextCell(Language.Rtl ? date.FixWeakCharacters() : date, BrandFont(8.5f, Font.NORMAL, PdfBrand.Muted), Start, 3, 3));
+            notesTable.AddCell(TextCell(note, BrandFont(9, Font.NORMAL, PdfBrand.InkSoft), Start, 3, 3));
         }
 
         return notesTable;
+    }
+
+    protected override void ConfigureProductColumn(ColumnAttributesBuilder column, System.Linq.Expressions.Expression<Func<ProductItem, object>> propertyExpression, int width = 1, bool printProductAttributes = false)
+    {
+        var isName = printProductAttributes;
+        column.PropertyName(propertyExpression);
+        column.CellsHorizontalAlignment(HorizontalAlignment.Left);
+        column.IsVisible(true);
+        column.Width(width);
+        column.HeaderCell(LabelField(propertyExpression, BrandFont(8, Font.BOLD, PdfBrand.Lime), Language).Content.ToUpperInvariant(), horizontalAlignment: isName ? HorizontalAlignment.Left : HorizontalAlignment.Right);
+
+        column.ColumnItemsTemplate(itemsTemplate =>
+        {
+            itemsTemplate.InlineField(inlineField =>
+            {
+                inlineField.RenderCell(cellData =>
+                {
+                    var table = Grid(1);
+                    var data = cellData.Attributes.RowData.TableRowData;
+                    var text = data.GetSafeStringValueOf(propertyExpression);
+
+                    table.AddCell(TextCell(text, isName ? BrandFont(10, Font.BOLD) : BrandFont(9.5f, Font.NORMAL, PdfBrand.InkSoft), isName ? Start : End));
+
+                    if (printProductAttributes)
+                    {
+                        var productAttributes = (List<string>)data.GetValueOf((ProductItem x) => x.ProductAttributes);
+                        foreach (var pa in productAttributes)
+                            table.AddCell(TextCell(pa, BrandFont(8, Font.ITALIC, PdfBrand.Muted), Start));
+                    }
+
+                    return new PdfPCell(table)
+                    {
+                        RunDirection = DocumentRunDirection,
+                        Border = Rectangle.BOTTOM_BORDER,
+                        BorderWidthBottom = 0.8f,
+                        BorderColorBottom = PdfBrand.Line,
+                        PaddingTop = 9,
+                        PaddingBottom = 9,
+                        PaddingLeft = 8,
+                        PaddingRight = 8,
+                        MinimumHeight = 30,
+                        VerticalAlignment = Element.ALIGN_MIDDLE
+                    };
+                });
+            });
+        });
     }
 
     #endregion
@@ -206,6 +396,18 @@ public partial class InvoiceDocument : PdfDocument<ProductItem>
             })
             .MainTableEvents(events =>
             {
+                events.CellCreated(args =>
+                {
+                    if (args.CellType != CellType.HeaderCell)
+                        return;
+                    args.Cell.BasicProperties.BackgroundColor = PdfBrand.Ink;
+                    args.Cell.BasicProperties.FontColor = PdfBrand.Lime;
+                    args.Cell.BasicProperties.BorderColor = PdfBrand.Ink;
+                    args.Cell.BasicProperties.PaddingTop = 7;
+                    args.Cell.BasicProperties.PaddingBottom = 9;
+                    args.Cell.BasicProperties.PaddingLeft = 8;
+                    args.Cell.BasicProperties.PaddingRight = 8;
+                });
                 events.MainTableCreated(events =>
                 {
                     //add to body, since adding hyperlinks to document header is not allowed
@@ -213,11 +415,10 @@ public partial class InvoiceDocument : PdfDocument<ProductItem>
                 });
                 events.MainTableAdded(events =>
                 {
-                    var summaryTable = PdfDocumentHelper.BuildPdfGrid(numColumns: 3, DocumentRunDirection);
-                    summaryTable.AddCell(PdfDocumentHelper.BuildPdfPCell(CreateCheckoutAttributes(), DocumentRunDirection, 3, horizontalAlign: Element.ALIGN_LEFT));
-
-                    summaryTable.AddCell(new PdfPCell() { Colspan = 2, Border = 0 });
-                    summaryTable.AddCell(PdfDocumentHelper.BuildPdfPCell(CreateSummary(), DocumentRunDirection));
+                    var summaryTable = PdfDocumentHelper.BuildPdfGrid(numColumns: 5, DocumentRunDirection);
+                    summaryTable.SpacingBefore = 14;
+                    summaryTable.AddCell(new PdfPCell(CreateCheckoutAttributes()) { Colspan = 3, Border = 0, Padding = 0, PaddingRight = 10, RunDirection = DocumentRunDirection });
+                    summaryTable.AddCell(new PdfPCell(CreateSummary()) { Colspan = 2, Border = 0, Padding = 0, RunDirection = DocumentRunDirection });
 
                     events.PdfDoc.Add(summaryTable);
                     events.PdfDoc.Add(CreateOrderNotes());

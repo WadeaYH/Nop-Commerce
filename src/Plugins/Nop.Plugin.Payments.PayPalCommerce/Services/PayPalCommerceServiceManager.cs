@@ -501,7 +501,7 @@ public class PayPalCommerceServiceManager
                     ? CategoryType.DIGITAL_GOODS.ToString().ToUpperInvariant()
                     : CategoryType.PHYSICAL_GOODS.ToString().ToUpperInvariant(),
                 Url = url,
-                ImageUrl = imageUrl,
+                ImageUrl = GetPublicImageUrl(imageUrl),
                 UnitAmount = PrepareMoney(unitPriceExclTax, details.CurrencyCode)
             };
         }).Where(item => item is not null).ToListAsync();
@@ -1140,6 +1140,20 @@ public class PayPalCommerceServiceManager
     }
 
     #region Configuration
+
+    /// <summary>
+    /// Get a picture URL that PayPal accepts: PayPal rejects the whole order when an item image
+    /// is not a public https address (for example a localhost picture during local testing)
+    /// </summary>
+    /// <param name="imageUrl">Picture URL</param>
+    /// <returns>The URL, or null when PayPal cannot use it</returns>
+    private static string GetPublicImageUrl(string imageUrl)
+    {
+        if (!Uri.TryCreate(imageUrl, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps || uri.IsLoopback)
+            return null;
+
+        return imageUrl;
+    }
 
     /// <summary>
     /// Check whether the plugin is configured
@@ -2957,7 +2971,7 @@ public class PayPalCommerceServiceManager
                     Sku = CommonHelper.EnsureMaximumLength(sku, 127),
                     Quantity = shipmentItem.Quantity.ToString(),
                     Url = url,
-                    ImageUrl = imageUrl
+                    ImageUrl = GetPublicImageUrl(imageUrl)
                 };
             }).ToListAsync();
 
