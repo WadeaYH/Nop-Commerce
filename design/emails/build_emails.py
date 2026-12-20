@@ -107,9 +107,10 @@ def shipping(lang):
     return '%if (%Order.Shippable%) ' + plain_box(lang, html, t) + ' endif%'
 
 
-def order_email(lang, emoji, title, intro, cta_text, note=''):
+def order_email(lang, emoji, title, intro, cta_text, note='', codes=False):
+    # %Order.Codes% is filled by the store plugin (CodeDeliveryConsumer): the order's codes as cards, empty before payment
     return layout(lang, intro, emoji, title, intro,
-                  order_box(lang) + billing(lang) + shipping(lang) + products(lang),
+                  ('%Order.Codes%' if codes else '') + order_box(lang) + billing(lang) + shipping(lang) + products(lang),
                   (cta_text, '%Order.OrderURLForCustomer%'), note)
 
 
@@ -187,12 +188,12 @@ T[47] = {
 }
 
 T[21] = {
-    'en': ('Order #%Order.OrderNumber% is complete. Game on! 🕹️', order_email('en', '🕹️', 'All done. Game on!',
-        'Order #%Order.OrderNumber% is complete and every code is on your order page. Enjoy!', 'Open my order',
-        'Got a minute? Leave a review on what you bought. It helps other players choose.')),
-    'ar': ('اكتمل الطلب رقم %Order.OrderNumber%. استمتع باللعب! 🕹️', order_email('ar', '🕹️', 'تم كل شيء. استمتع باللعب!',
-        'اكتمل الطلب رقم %Order.OrderNumber% وكل الرموز في صفحة الطلب. استمتع!', 'افتح طلبي',
-        'عندك دقيقة؟ اكتب تقييماً لما اشتريته، فهذا يساعد اللاعبين الآخرين.')),
+    'en': ('Order #%Order.OrderNumber% is complete: your codes are inside 🕹️', order_email('en', '🕹️', 'Here are your codes. Game on!',
+        'Payment received and order #%Order.OrderNumber% is complete. Your codes are below, and your invoice is attached.', 'Open my order',
+        'Got a minute? Leave a review on what you bought. It helps other players choose.', codes=True)),
+    'ar': ('اكتمل الطلب رقم %Order.OrderNumber%: رموزك في الداخل 🕹️', order_email('ar', '🕹️', 'هذه رموزك. استمتع باللعب!',
+        'وصلنا الدفع واكتمل الطلب رقم %Order.OrderNumber%. رموزك بالأسفل، والفاتورة مرفقة.', 'افتح طلبي',
+        'عندك دقيقة؟ اكتب تقييماً لما اشتريته، فهذا يساعد اللاعبين الآخرين.', codes=True)),
 }
 
 T[17] = {
@@ -276,7 +277,7 @@ with open(os.path.join(HERE, 'emails.sql'), 'w', encoding='utf-8-sig') as f:
 
 # previews with sample values
 SAMPLE = {
-    'Store.Name': 'YOUR STORE', 'Store.URL': 'http://localhost:59580/', 'Store.Email': 'support@pixelkeys.test',
+    'Store.Name': 'PIX Store', 'Store.URL': 'http://localhost:59580/', 'Store.Email': 'support@pixelkeys.test',
     'Customer.FirstName': 'Sara', 'Customer.FullName': 'Sara Haddad', 'Order.OrderNumber': '12',
     'Order.CreatedOn': 'Saturday, December 19, 2026', 'Order.PaymentMethod': 'PayPal', 'Order.BillingFirstName': 'Sara', 'Order.BillingLastName': 'Haddad',
     'Order.BillingEmail': 'sara@example.com', 'Order.BillingCountry': 'Jordan', 'Order.NewNoteText': 'Your Steam key was re-sent.',
@@ -287,10 +288,15 @@ PRODUCTS = ('<table border="0" style="width:100%;"><tr style="background-color:#
             '<td style="padding:0.6em 0.4em;text-align:right;">$14.99</td><td style="padding:0.6em 0.4em;text-align:center;">1</td><td style="padding:0.6em 0.4em;text-align:right;">$14.99</td></tr>'
             '<tr style="text-align:right;"><td>&nbsp;</td><td colspan="2" style="background-color:#eef0f4;padding:0.6em 0.4 em;"><strong>Order Total:</strong></td>'
             '<td style="background-color:#eef0f4;padding:0.6em 0.4 em;"><strong>$14.99</strong></td></tr></table>')
+CODES = ('<div style="margin-top:24px;font-family:Segoe UI,Tahoma,Arial,sans-serif;"><div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a93a3;margin-bottom:8px;">Your codes</div>'
+         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;background:#0c0e13;border-radius:14px;"><tr><td style="padding:14px 18px;">'
+         '<div style="font-size:13px;color:#b3bacb;margin-bottom:8px;">Grand Theft Auto V: Premium Edition</div>'
+         '<div style="display:inline-block;padding:8px 14px;border-radius:10px;background:#b8f04a;color:#0c0e13;font-family:Consolas,monospace;font-size:18px;font-weight:700;letter-spacing:2px;">PIX-7KQM-2WXA-9HTE</div></td></tr></table>'
+         '<div style="font-size:13px;line-height:1.6;color:#8a93a3;">Copy a code and redeem it on its platform (Steam, Xbox or the app). They\'re also saved on your order page.</div></div>')
 os.makedirs(os.path.join(HERE, 'preview'), exist_ok=True)
 for tid, langs in T.items():
     for lang, (sub, body) in langs.items():
-        html = re.sub(r'%if \(%Order\.Shippable%\).*? endif%', '', body, flags=re.S).replace('%Order.Product(s)%', PRODUCTS)
+        html = re.sub(r'%if \(%Order\.Shippable%\).*? endif%', '', body, flags=re.S).replace('%Order.Product(s)%', PRODUCTS).replace('%Order.Codes%', CODES)
         html = re.sub(r'%([A-Za-z.()]+)%', lambda m: SAMPLE.get(m.group(1), '#'), html)
         sub = re.sub(r'%([A-Za-z.()]+)%', lambda m: SAMPLE.get(m.group(1), m.group(1)), sub)
         with open(os.path.join(HERE, 'preview', f'{tid}-{lang}.html'), 'w', encoding='utf-8') as f:

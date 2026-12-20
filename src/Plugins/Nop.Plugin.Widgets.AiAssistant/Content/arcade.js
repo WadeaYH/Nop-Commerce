@@ -47,7 +47,7 @@
     goal: function (n) { return 'اجمع ' + n + ' نقطة لتربح خصم 10%'; },
     goalDone: 'وصلت للهدف!',
     intro: 'ساعد الروبوت على جمع العملات وتجنّب الحشرات. التقط النواة الخضراء لتستطيع صعقها لثوانٍ.',
-    keys: 'الأسهم أو WASD للتحرك · P للإيقاف المؤقت · اسحب على الشاشة في الجوال',
+    keys: 'الأسهم أو WASD للتحرك · P للإيقاف المؤقت · M لكتم الصوت · اسحب على الشاشة في الجوال',
     start: 'ابدأ اللعب', again: 'العب مرة أخرى', resume: 'متابعة', paused: 'متوقف مؤقتاً',
     over: 'انتهت اللعبة', yourScore: 'نقاطك', levelUp: 'مستوى جديد!', ready: 'استعد!',
     rewardTitle: 'ربحت خصم 10%!', rewardText: 'استخدم هذا الكود في السلة قبل الدفع. صالح لمرة واحدة لمدة 30 يوماً (حتى 10$).',
@@ -61,7 +61,7 @@
     goal: function (n) { return 'Score ' + n + ' to win 10% off'; },
     goalDone: 'Target reached!',
     intro: 'Help the robot collect every coin and dodge the bugs. Grab a green power core to zap them for a few seconds.',
-    keys: 'Arrow keys or WASD to move · P to pause · swipe on a phone',
+    keys: 'Arrow keys or WASD to move · P to pause · M to mute · swipe on a phone',
     start: 'Start game', again: 'Play again', resume: 'Resume', paused: 'Paused',
     over: 'Game over', yourScore: 'Your score', levelUp: 'Level up!', ready: 'Ready!',
     rewardTitle: 'You won 10% off!', rewardText: 'Enter this code in your cart before checkout. One use, valid for 30 days (up to $10 off).',
@@ -71,6 +71,9 @@
     offlineTitle: 'Could not reach the store', offline: 'Your score is kept. Check your connection, then press Try again.', retry: 'Try again',
     pts: 'pts'
   };
+  /* 8-bit sounds and music come from the store theme (window.PixSfx); the game works silently without it */
+  var sfx = function (n) { if (window.PixSfx) PixSfx.play(n); };
+  var music = function (on) { if (window.PixSfx) PixSfx.music(on); };
   var fmt = function (n) { return n.toLocaleString(AR ? 'ar-EG' : 'en-US'); };
 
   // ---------- markup ----------
@@ -197,6 +200,7 @@
     if (claimState !== 'none') return;
     claimState = 'pending';
     mode = 'reward';
+    music(false);
     showReward({ checking: true });
     post(CLAIM_URL, { runId: runId, score: s.score, coins: s.coins, cores: s.cores, zaps: s.zaps, levels: s.levels })
       .then(function (d) {
@@ -222,6 +226,7 @@
   }
 
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'm' || e.key === 'M') && window.PixSfx && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { PixSfx.toggle(); return; }
     if (mode !== 'play' && mode !== 'paused') {
       if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === canvas && (mode === 'intro' || mode === 'over')) { e.preventDefault(); begin(); }
       return;
@@ -314,9 +319,9 @@
     var c = Math.round(player.x), r = Math.round(player.y);
     if (c < 0 || c >= COLS) return;
     var t = grid[r][c];
-    if (t === '.') { grid[r][c] = '-'; s.coins++; add(PTS.coin); }
+    if (t === '.') { grid[r][c] = '-'; s.coins++; sfx('waka'); add(PTS.coin); }
     else if (t === 'o') {
-      grid[r][c] = '-'; s.cores++; add(PTS.core);
+      grid[r][c] = '-'; s.cores++; sfx('power'); add(PTS.core);
       s.scared = Math.max(3, 7.5 - s.level * 0.75);
       // the bugs turn around and run
       bugs.forEach(function (b) {
@@ -341,6 +346,7 @@
 
   function levelUp() {
     s.levels++; s.level++;
+    sfx('level');
     add(PTS.level);
     grid = newGrid();
     resetPositions();
@@ -352,8 +358,8 @@
     bugs.forEach(function (b) {
       if (b.mode === 'eyes' || b.inHouse) return;
       if (Math.abs(b.x - player.x) + Math.abs(b.y - player.y) > 0.75) return;
-      if (s.scared > 0) { b.mode = 'eyes'; s.zaps++; s.flash = 0.25; add(PTS.zap); }
-      else if (!s.dying) { s.dying = 1.2; }
+      if (s.scared > 0) { b.mode = 'eyes'; s.zaps++; s.flash = 0.25; sfx('zap'); add(PTS.zap); }
+      else if (!s.dying) { s.dying = 1.2; music(false); sfx('die'); }
     });
   }
 
@@ -371,6 +377,7 @@
         s.dying = 0; s.lives--; updateHud();
         if (s.lives <= 0) return gameOver();
         resetPositions();
+        music(true);
       }
       return;
     }
@@ -548,17 +555,21 @@
     newGame();
     hideOverlay();
     mode = 'play';
+    music(false); sfx('start');
+    setTimeout(function () { if (mode === 'play') music(true); }, 650);
   }
 
   function togglePause() {
     if (mode === 'play') {
       mode = 'paused';
+      music(false);
       showOverlay('<div class="pk-card"><h2>' + TX.paused + '</h2><button type="button" class="pk-btn" data-act="resume">' + TX.resume + '</button></div>');
-    } else if (mode === 'paused') { hideOverlay(); mode = 'play'; last = 0; }
+    } else if (mode === 'paused') { hideOverlay(); mode = 'play'; last = 0; music(true); }
   }
 
   function gameOver() {
     mode = 'over';
+    music(false); sfx('over');
     var reward = claimState === 'done' && overlay.dataset.code ? '<p class="pk-small">' + TX.already + ' <code>' + overlay.dataset.code + '</code></p>' : '';
     showOverlay('<div class="pk-card"><h2>' + TX.over + '</h2><p class="pk-big">' + fmt(s.score) + ' <small>' + TX.pts + '</small></p>' + reward +
       '<button type="button" class="pk-btn" data-act="start">' + TX.again + '</button></div>');
@@ -571,6 +582,7 @@
     else if (d.failed) html = '<div class="pk-card"><h2>' + TX.failedTitle + '</h2><p>' + TX.failed + '</p><button type="button" class="pk-btn" data-act="continue">' + TX.keepPlaying + '</button></div>';
     else {
       overlay.dataset.code = d.code;
+      sfx('win');
       html = '<div class="pk-card pk-win">' + (REDUCE ? '' : confetti()) +
         '<h2>' + (d.alreadyClaimed ? TX.already : TX.rewardTitle) + '</h2>' +
         '<div class="pk-code"><code>' + d.code + '</code></div>' +
@@ -598,7 +610,7 @@
     if (act === 'start') begin();
     else if (act === 'resume') togglePause();
     else if (act === 'retry') { claimState = 'none'; claim(); }
-    else if (act === 'continue') { hideOverlay(); mode = s.lives > 0 ? 'play' : 'over'; last = 0; if (mode === 'over') gameOver(); }
+    else if (act === 'continue') { hideOverlay(); mode = s.lives > 0 ? 'play' : 'over'; last = 0; if (mode === 'over') gameOver(); else music(true); }
     else if (act === 'copy') {
       var code = overlay.dataset.code || '';
       var done = function () { b.textContent = TX.copied; };

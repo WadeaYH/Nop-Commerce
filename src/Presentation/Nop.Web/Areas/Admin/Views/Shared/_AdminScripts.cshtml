@@ -1,4 +1,4 @@
-@inject LocalizationSettings localizationSettings
+﻿@inject LocalizationSettings localizationSettings
 @using Nop.Core.Domain.Localization
 @using Nop.Services.Helpers
 
@@ -30,6 +30,8 @@ else
 }
 
 <link rel="stylesheet" href="~/lib_npm/admin-lte/plugins/select2/css/select2.min.css">
+@* PIX Store admin branding *@
+<link rel="stylesheet" href="~/css/admin/pix-admin.css" asp-append-version="true" />
 
 @NopHtml.GenerateCssFiles()
 

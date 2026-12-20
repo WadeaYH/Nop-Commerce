@@ -284,11 +284,66 @@ public partial class InvoiceDocument : PdfDocument<ProductItem>
         return attributesData;
     }
 
+    /// <summary>
+    /// Digital codes are saved as order notes in the form "Code | product name | PIX-XXXX-XXXX-XXXX"
+    /// </summary>
+    protected static bool IsCodeNote(string note) => note?.TrimStart().StartsWith("Code |", StringComparison.Ordinal) == true;
+
+    /// <summary>
+    /// "Your codes": one dark card per code with the code on a lime label, like the order page and the email
+    /// </summary>
+    protected virtual PdfGrid CreateCodes()
+    {
+        var codesTable = PdfDocumentHelper.BuildPdfGrid(numColumns: 1, DocumentRunDirection);
+        var codes = (OrderNotes ?? new List<(string, string)>())
+            .Where(n => IsCodeNote(n.Item2))
+            .Select(n => n.Item2.Split('|'))
+            .Where(p => p.Length >= 3)
+            .Select(p => (Name: p[1].Trim(), Code: p[^1].Trim()))
+            .Reverse() // notes come newest first; show codes in the order they were bought
+            .ToList();
+        if (!codes.Any())
+            return codesTable;
+
+        codesTable.SpacingBefore = 16;
+        var rtl = Language?.Rtl == true;
+        codesTable.AddCell(TextCell(Text("PixelKeys.Pdf.YourCodes", rtl ? "رموزك" : "Your codes").ToUpperInvariant(), BrandFont(7.5f, Font.BOLD, PdfBrand.Muted), Start, 0, 6));
+
+        foreach (var (name, code) in codes)
+        {
+            var row = Grid(2);
+            row.SetWidths(rtl ? [2.2f, 3] : [3, 2.2f]);
+            row.AddCell(TextCell(name, BrandFont(10, Font.BOLD, PdfBrand.White), Start, 2, 2));
+            var label = Grid(1);
+            label.AddCell(TextCell(code, BrandFont(11, Font.BOLD, PdfBrand.Ink), Element.ALIGN_CENTER, 1, 2));
+            row.AddCell(new PdfPCell(label)
+            {
+                Border = 0,
+                Padding = 7,
+                RunDirection = PdfWriter.RUN_DIRECTION_LTR,
+                VerticalAlignment = Element.ALIGN_MIDDLE,
+                CellEvent = new PdfRoundedBackground(PdfBrand.Lime, 7, null, 0)
+            });
+            var card = CardCell(row, PdfBrand.Ink, 11);
+            card.PaddingBottom = 11;
+            codesTable.AddCell(card);
+            codesTable.AddCell(new PdfPCell(new Phrase(" ", BrandFont(3))) { Border = 0, FixedHeight = 6 });
+        }
+
+        codesTable.AddCell(TextCell(Text("PixelKeys.Pdf.CodesHint", rtl
+                ? "فعّل كل رمز في منصته (Steam أو Xbox أو التطبيق). الرموز محفوظة أيضاً في صفحة طلبك."
+                : "Redeem each code on its platform (Steam, Xbox or the app). They're also saved on your order page."),
+            BrandFont(8.5f, Font.NORMAL, PdfBrand.Muted), Start, 2, 0));
+
+        return codesTable;
+    }
+
     protected virtual PdfGrid CreateOrderNotes()
     {
         var notesTable = PdfDocumentHelper.BuildPdfGrid(numColumns: 2, DocumentRunDirection);
+        var notes = OrderNotes?.Where(n => !IsCodeNote(n.Item2)).ToList();
 
-        if (OrderNotes?.Any() != true)
+        if (notes?.Any() != true)
             return notesTable;
 
         notesTable.SetWidths([2, 5]);
@@ -296,7 +351,7 @@ public partial class InvoiceDocument : PdfDocument<ProductItem>
 
         notesTable.AddCell(TextCell(LabelText<InvoiceDocument, List<(string, string)>>(invoice => invoice.OrderNotes).ToUpperInvariant(), BrandFont(7.5f, Font.BOLD, PdfBrand.Muted), Start, 0, 6, colspan: 2));
 
-        foreach (var (date, note) in OrderNotes)
+        foreach (var (date, note) in notes)
         {
             notesTable.AddCell(TextCell(Language.Rtl ? date.FixWeakCharacters() : date, BrandFont(8.5f, Font.NORMAL, PdfBrand.Muted), Start, 3, 3));
             notesTable.AddCell(TextCell(note, BrandFont(9, Font.NORMAL, PdfBrand.InkSoft), Start, 3, 3));
@@ -421,6 +476,7 @@ public partial class InvoiceDocument : PdfDocument<ProductItem>
                     summaryTable.AddCell(new PdfPCell(CreateSummary()) { Colspan = 2, Border = 0, Padding = 0, RunDirection = DocumentRunDirection });
 
                     events.PdfDoc.Add(summaryTable);
+                    events.PdfDoc.Add(CreateCodes());
                     events.PdfDoc.Add(CreateOrderNotes());
                 });
             })

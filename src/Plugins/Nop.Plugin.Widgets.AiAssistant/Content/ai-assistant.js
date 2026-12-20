@@ -37,6 +37,9 @@
   var busy = false;
 
   // ---------- storage ----------
+  // 8-bit sounds from the store theme (window.PixSfx); silent when the theme or sound is off
+  function sfx(name) { if (window.PixSfx) window.PixSfx.play(name); }
+
   function read(key) {
     try {
       var data = JSON.parse(localStorage.getItem(key) || 'null');
@@ -192,6 +195,10 @@
     });
 
     list.appendChild(bubble);
+    if (animate) {
+      sfx('msg');
+      bubble.querySelectorAll('.ai-assistant-card').forEach(function (c, i) { setTimeout(function () { sfx('card'); }, 160 + i * 130); });
+    }
   }
 
   function renderAll() {
@@ -238,6 +245,7 @@
     history.push(userMessage);
     save();
     renderMessage(userMessage, true);
+    sfx('send');
 
     var typing = document.createElement('div');
     typing.className = 'ai-assistant-msg ai-assistant-msg-bot';
@@ -255,6 +263,8 @@
     }
     list.appendChild(typing);
     scrollDown();
+    // soft notes while the pixel loader runs
+    var thinking = setInterval(function () { if (typing.isConnected) sfx('think'); else clearInterval(thinking); }, 340);
 
     var payload = {
       messages: history.slice(-MAX_SENT).map(function (m) { return { role: m.role, content: m.content }; })
@@ -300,6 +310,7 @@
         renderMessage({ role: 'assistant', content: text.error, error: true }, true);
       })
       .finally(function () {
+        clearInterval(thinking);
         busy = false;
         sendBtn.disabled = false;
         scrollDown();
@@ -309,6 +320,7 @@
 
   // ---------- open / close ----------
   function setOpen(open) {
+    if (open === panel.hidden) sfx(open ? 'open' : 'close');
     panel.hidden = !open;
     root.classList.toggle('is-open', open);
     launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -365,7 +377,7 @@
   if (sessionStorage.getItem(OPEN_KEY) === '1') setOpen(true);
 
   // Nudges: one small hint bubble that fits the page, a few seconds after it opens.
-  // Once per page type, three per visit at most, and none after the shopper closes one.
+  // Once per page type per visit, five per visit at most. Add ?nudges=reset to the address to see them all again.
   (function nudges() {
     var NUDGE_KEY = 'ai-assistant-nudges';
     var html = document.documentElement;
@@ -373,8 +385,9 @@
     var cls = html.className || '';
     if (/checkout|login|register|password/.test(cls)) return;
     var seen;
+    try { if (/[?&]nudges=reset\b/.test(location.search)) sessionStorage.removeItem(NUDGE_KEY); } catch (e) { }
     try { seen = JSON.parse(sessionStorage.getItem(NUDGE_KEY) || '{}'); } catch (e) { seen = {}; }
-    if (seen.off || (seen.count || 0) >= 3) return;
+    if ((seen.count || 0) >= 5) return;
     function pick(sel) { var el = document.querySelector(sel); return el ? el.textContent.trim() : ''; }
     var q = (new URLSearchParams(location.search).get('q') || '').trim();
     var noResults = !!document.querySelector('.search-results .no-result, .search-results .no-data');
@@ -414,8 +427,8 @@
     bubble.querySelector('.ai-nudge-text').textContent = say;
     var timer, hideTimer;
     function hide() { bubble.classList.add('is-out'); setTimeout(function () { bubble.remove(); }, 260); }
-    function remember(off) { seen[page] = 1; seen.count = (seen.count || 0) + 1; if (off) seen.off = 1; try { sessionStorage.setItem(NUDGE_KEY, JSON.stringify(seen)); } catch (e) { } }
-    bubble.querySelector('.ai-nudge-close').addEventListener('click', function () { remember(true); hide(); });
+    function remember() { seen[page] = 1; seen.count = (seen.count || 0) + 1; try { sessionStorage.setItem(NUDGE_KEY, JSON.stringify(seen)); } catch (e) { } }
+    bubble.querySelector('.ai-nudge-close').addEventListener('click', function () { remember(); hide(); });
     bubble.querySelector('.ai-nudge-text').addEventListener('click', function () {
       hide(); setOpen(true);
       if (ask && !busy) send(ask);
@@ -423,11 +436,12 @@
     launcher.addEventListener('click', function () { clearTimeout(timer); if (bubble.isConnected) hide(); });
     timer = setTimeout(function () {
       if (!panel.hidden || busy || document.hidden) return;
-      remember(false);
+      remember();
       root.appendChild(bubble);
+      sfx('nudge');
       root.classList.add('has-nudge');
       setTimeout(function () { root.classList.remove('has-nudge'); }, 900);
       hideTimer = setTimeout(hide, 14000);
-    }, page === 'product' ? 9000 : 7000);
+    }, page === 'product' ? 3000 : 2000);
   })();
 })();

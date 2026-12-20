@@ -1,0 +1,70 @@
+/* PIX Store branding for the admin area (loaded after AdminLTE and nopCommerce's admin styles) */
+:root {
+  --pix-ink: #0c0e13;
+  --pix-ink-2: #14171e;
+  --pix-ink-3: #1d2230;
+  --pix-lime: #b8f04a;
+  --pix-lime-deep: #6f9a1c;
+  --pix-lime-soft: rgba(184, 240, 74, .14);
+  --pix-muted: #8d95a8;
+}
+
+/* sidebar */
+.main-sidebar, .main-sidebar.sidebar-dark-primary { background: var(--pix-ink) !important; }
+.main-sidebar .brand-link { background: var(--pix-ink) !important; border-bottom: 1px solid #1f2430 !important; }
+.main-sidebar .brand-link .brand-image-xl { max-height: 36px; }
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link { color: #c7ccd8; border-radius: 10px; margin: 2px 6px; transition: background-color .2s, color .2s; }
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover { background: var(--pix-ink-3); color: #fff; }
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+.sidebar-dark-primary .nav-sidebar > .nav-item.menu-open > .nav-link {
+  background: var(--pix-lime) !important; color: var(--pix-ink) !important; box-shadow: 0 3px 0 var(--pix-lime-deep);
+}
+.sidebar-dark-primary .nav-sidebar > .nav-item.menu-open > .nav-link .nav-icon,
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active .nav-icon { color: var(--pix-ink) !important; }
+.sidebar-dark-primary .nav-treeview > .nav-item > .nav-link { color: #a9b0bf; border-radius: 8px; margin: 1px 10px; }
+.sidebar-dark-primary .nav-treeview > .nav-item > .nav-link.active,
+.sidebar-dark-primary .nav-treeview > .nav-item > .nav-link.active:hover { background: var(--pix-lime-soft) !important; color: var(--pix-lime) !important; }
+.sidebar-dark-primary .nav-treeview > .nav-item > .nav-link:hover { background: var(--pix-ink-3); color: #fff; }
+.sidebar .form-control-sidebar, .sidebar .btn-sidebar { background: var(--pix-ink-3) !important; border-color: #262c3a !important; color: #fff; }
+
+/* top bar */
+.main-header.navbar { background: #fff; border-bottom: 1px solid #e6e9ef; box-shadow: none; }
+.main-header .navbar-nav .nav-link { color: #3a4152; }
+.main-header .navbar-nav .nav-link:hover { color: var(--pix-ink); }
+
+/* buttons, links and focus in the brand colour */
+.btn-primary, .btn-primary:not(:disabled):not(.disabled):active, .btn-primary.focus, .btn-primary:focus {
+  background: var(--pix-lime) !important; border-color: var(--pix-lime) !important; color: var(--pix-ink) !important; font-weight: 600;
+  box-shadow: 0 3px 0 var(--pix-lime-deep) !important;
+}
+.btn-primary:hover { background: #c9f66f !important; border-color: #c9f66f !important; }
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--pix-lime-deep) !important; }
+.btn { border-radius: 10px; transition: background-color .2s, transform .1s, box-shadow .1s; }
+.card-primary.card-outline, .card-outline.card-primary { border-top-color: var(--pix-lime) !important; }
+.card { border-radius: 14px; box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 30px -20px rgba(16, 24, 40, .25); }
+.card-header { border-radius: 14px 14px 0 0 !important; }
+.form-control:focus, .select2-container--focus .select2-selection, .custom-select:focus {
+  border-color: #9bd03a !important; box-shadow: 0 0 0 3px rgba(184, 240, 74, .3) !important;
+}
+.page-item.active .page-link { background: var(--pix-ink); border-color: var(--pix-ink); color: var(--pix-lime); }
+a { color: #4f7f0a; } a:hover { color: #36590a; }
+.nav-sidebar a, .main-header a, .btn a { color: inherit; }
+.content-wrapper { background: #f4f6f9; }
+.content-header h1 { font-weight: 700; letter-spacing: -.3px; }
+
+/* dashboard boxes */
+.small-box { border-radius: 16px; overflow: hidden; transition: transform .2s; }
+.small-box:hover { transform: translateY(-2px); }
+.small-box.bg-info { background: var(--pix-ink) !important; color: #fff !important; }
+.small-box.bg-info .icon > i { color: rgba(184, 240, 74, .35); }
+.small-box.bg-yellow, .small-box.bg-warning { background: #ffc83d !important; color: #2a1a00 !important; }
+.small-box.bg-green, .small-box.bg-success { background: var(--pix-lime) !important; color: var(--pix-ink) !important; }
+.small-box.bg-red, .small-box.bg-danger { background: #ff6b5e !important; }
+.small-box > .small-box-footer { background: rgba(0, 0, 0, .12); }
+
+/* data tables */
+table.dataTable thead th { background: #f7f8fb; color: #4a5263; font-weight: 600; }
+table.dataTable tbody tr:hover { background: #f5fbe9 !important; }
+
+/* login and other pages without the sidebar keep the store look */
+.login-page, .register-page { background: var(--pix-ink); }
